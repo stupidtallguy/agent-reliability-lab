@@ -46,6 +46,27 @@ dev = ["pytest>=8,<10", "ruff>=0.14,<1", "jsonschema>=4.26,<5"]
 [tool.hatch.build.targets.wheel]
 packages = ["src/agent_reliability_lab"]
 
+[tool.hatch.build.targets.sdist]
+include = [
+  "/src",
+  "/docs",
+  "/tests",
+  "/benchmarks",
+  "/scripts",
+  "/.github/workflows",
+  "/.env.example",
+  "/.gitattributes",
+  "/.gitignore",
+  "/.python-version",
+  "/CHANGELOG.md",
+  "/CONTRIBUTING.md",
+  "/README.md",
+  "/SECURITY.md",
+  "/compose*.yaml",
+  "/pyproject.toml",
+  "/uv.lock",
+]
+
 [tool.pytest.ini_options]
 testpaths = ["tests"]
 addopts = "-ra --strict-markers --strict-config"

@@ -7,6 +7,8 @@
   package, a technical case study, and screenshots of the scripted dashboard.
 - Make the selected trial's execution provenance and model visible in the trace,
   security and report workspaces. Keep desktop and narrow-screen navigation synchronized.
+- Restrict the source distribution to public paths, and test against nested
+  ignored workspace files during the build.
 - Add exact-identity local Ollama development workflows, recovery and guard studies,
   process-isolated block execution, read-only reconstruction and resource-safe stopping.
 - Add broker-gated Groq qualification with database-local quota and evidence isolation.

@@ -12,7 +12,7 @@ That exact main revision passed [OpsDesk validation](https://github.com/stupidta
 | Compatibility | Package metadata and CLI report application 1.1.0. The only lockfile change is the local project's version. Evaluator 1.1.0, candidate 1.7.0 and renderer 2.2.0 preserve their behavior. No migration is required. |
 | Research preservation | The [findings](research-findings.md) count 85 genuine scored development trials without combining their outcomes. CP29-B and CP30-B original projections matched published SHA-256 commitments. The [public files](evidence/README.md) have separate checksums. |
 | Regression | Require full Windows and hosted Linux matrices for Python 3.11 and 3.12. The baseline was 781 unit tests and 583 PostgreSQL tests per interpreter. The candidate adds three dashboard provenance cases. The pull request records exact candidate results, skips and hosted CI identity. |
-| Distribution | Require a wheel and source distribution, isolated installs outside the checkout on both versions, and package resource and hygiene checks. The pull request records the candidate verification. |
+| Distribution | An initial source build included three ignored nested `.env.example` files. The source distribution now uses explicit public paths and CI verifies exclusion with a synthetic nested fixture. Require wheel and source builds, isolated installs outside the checkout on both versions and package hygiene checks. |
 | External inference | Existing OpenAI/Groq activation locks and historical local execution controls stay in place. Checks use mock provider responses and a scripted demo. |
 
 The candidate was not tested on macOS. Full genuine reconstruction requires

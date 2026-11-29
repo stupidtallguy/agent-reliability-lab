@@ -10,6 +10,8 @@ This candidate presents the completed local engineering portfolio, including the
 - Development studies on tool discovery, guard components, controlled faults and task recovery. CP30-B found that both treatments received the configured reminder and neither completed the task. Both controls failed the same final-state check.
 - A clearer public start page, navigation through architecture and checkpoints, an evidence index with sanitized exports, a case study and portfolio materials.
 - Selected trial provenance and model identity in the existing read-only dashboard.
+- An explicit source-distribution allowlist excludes private worktrees and
+  ignored evidence directories from builds.
 
 ## Compatibility and upgrade
 
