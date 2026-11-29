@@ -55,7 +55,7 @@ def workspace():
     def sync(source, target):
         st.session_state[target] = st.session_state[source]
 
-    page = st.sidebar.radio(
+    st.sidebar.radio(
         "Workspace",
         PAGES,
         key="lab_workspace",
@@ -66,7 +66,6 @@ def workspace():
         return st.selectbox(
             "Workspace",
             PAGES,
-            index=PAGES.index(page),
             key="lab_mobile_workspace",
             on_change=sync,
             args=("lab_mobile_workspace", "lab_workspace"),

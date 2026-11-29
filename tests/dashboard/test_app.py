@@ -20,6 +20,9 @@ def test_each_readonly_page_renders_without_writes(page):
 
 def test_mobile_workspace_control_syncs_to_sidebar():
     at = AppTest.from_function(app).run()
+    at.sidebar.radio[0].set_value("Execution Traces").run()
+    assert at.selectbox(key="lab_mobile_workspace").value == "Execution Traces"
+    assert not at.warning
     at.selectbox(key="lab_mobile_workspace").set_value("Experiments").run()
     assert at.sidebar.radio[0].value == "Experiments"
     assert at.text_input[0].label == "Search experiments or scenario IDs"
