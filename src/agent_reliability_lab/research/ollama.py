@@ -623,6 +623,12 @@ async def command(args):
             )
         if not args.allow_local or args.digest != profile.model_digest:
             raise ValueError("local opt-in and matching full model digest required")
+        if profile.recovery:
+            from agent_reliability_lab.research.windows_resources import check_cold_headroom
+
+            if loaded != []:
+                raise ValueError("recovery registration requires an empty Ollama inventory")
+            check_cold_headroom(commit_min_mib=8192)
         with args.receipt.open("x", encoding="utf-8") as output:
             await store.initialize()
             ref = register(store, profile)
