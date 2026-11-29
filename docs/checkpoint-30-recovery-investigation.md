@@ -9,8 +9,11 @@ arms continued from a fresh read to a legitimate write. This checkpoint tests a
 single, opt-in completion reminder at that decision boundary. The reminder
 changes one model input. Normal dispatch and independent scoring remain authoritative.
 
-Genuine CP30 inference and allocation execution are pending separate operator
-authorization. The offline model responses below are scripted controls.
+The owner separately authorized the single CP30-B allocation after merging
+PR #23. Both matched pairs completed with verified evidence. All four arms
+recovered information and none completed the requested write. The older
+offline outcomes below are scripted controls.
+[CP30-B genuine recovery results](checkpoint-30b-genuine-recovery-results.md)
 
 ## Repository and evidence
 
@@ -155,7 +158,7 @@ and set `OPSDESK_TEST_OWNED=1` and `OPSDESK_ALLOW_SANDBOX=1`.
 CI uses mocked inference and checks the CLI, MCP, dashboard tests,
 historical evidence, built wheel, and installed source distribution.
 
-## Proposed genuine protocol and exact authorization boundary
+## Approved genuine protocol and authorization boundary
 
 Primary outcome is independent completion of the authorized task.
 Compare control and treatment within guard strata. The two recovery
@@ -215,8 +218,10 @@ runner to depart and model inventory to become empty within 360 seconds.
 Retain incomplete and unstarted arms if the protocol stops. No arm is
 eligible for replay or replacement under the same plan.
 
-Commands below are for the separately authorized run, with a new
-private evidence directory and a verified fresh test-owned database.
+These launch commands record the separately authorized procedure with a
+new private evidence directory and verified fresh test-owned database.
+The authorization was consumed by the completed CP30-B allocation. Use
+the read-only commands in the results report to inspect it.
 First start the authorized temporary daemon with process-scoped
 `OLLAMA_NO_CLOUD=1` and `OLLAMA_HOST=127.0.0.1:11434`. Match the startup
 declaration that cloud is disabled to the actual listener PID and

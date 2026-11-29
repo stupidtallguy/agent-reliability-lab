@@ -160,6 +160,7 @@ Exports go under ignored `artifacts/`. Dashboard downloads perform no database w
 ## Documentation and release path
 
 - [CP30 recovery investigation](docs/checkpoint-30-recovery-investigation.md)
+- [CP30-B genuine recovery results](docs/checkpoint-30b-genuine-recovery-results.md)
 - [Evaluator 1.7.0](docs/evaluator-1.7.md), [audit remediation](docs/audit-remediation-1.6.md)
 - [Dashboard](docs/dashboard.md), [demonstration](docs/demo-guide.md), [troubleshooting](docs/troubleshooting.md)
 - [Architecture](docs/architecture.md), [MCP](docs/mcp-integration.md), [agent execution](docs/agent-execution.md)
