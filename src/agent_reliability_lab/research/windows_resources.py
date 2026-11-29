@@ -236,11 +236,8 @@ async def observe_during(operation, observe):
             await asyncio.gather(task, return_exceptions=True)
 
 
-def check_cold_headroom(memory=None):
-    from agent_reliability_lab.research.pilot_contracts import (
-        CROSS_TEMPLATE_COLD_COMMIT,
-        CROSS_TEMPLATE_COLD_RAM,
-    )
+def check_cold_headroom(memory=None, *, commit_min_mib=4096):
+    from agent_reliability_lab.research.pilot_contracts import CROSS_TEMPLATE_COLD_RAM
 
     memory = system_memory() if memory is None else memory
     available = memory["available_bytes"]
@@ -248,8 +245,10 @@ def check_cold_headroom(memory=None):
     limit = memory["commit_limit_bytes"]
     if available is None or available < CROSS_TEMPLATE_COLD_RAM:
         raise ValueError("cold-start available RAM is below 4608 MiB or unavailable")
-    if committed is None or limit is None or limit - committed < CROSS_TEMPLATE_COLD_COMMIT:
-        raise ValueError("cold-start system commit headroom is below 4096 MiB or unavailable")
+    if committed is None or limit is None or limit - committed < commit_min_mib * 2**20:
+        raise ValueError(
+            f"cold-start system commit headroom is below {commit_min_mib} MiB or unavailable"
+        )
 
 
 async def wait_for_natural_unload(observe, runner, seconds, *, clock=time.monotonic, pause=None):

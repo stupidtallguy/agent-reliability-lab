@@ -7,6 +7,7 @@ from typing import Annotated, Literal, Self
 from pydantic import AwareDatetime, Field, model_validator
 
 from agent_reliability_lab.adversarial.contracts import GuardFactors
+from agent_reliability_lab.agent.config import RecoveryCompletion
 from agent_reliability_lab.benchmarks.scenario import Contract, Identifier
 from agent_reliability_lab.evaluation.contracts import PriceBook
 from agent_reliability_lab.opsdesk.fixtures import digest
@@ -42,6 +43,7 @@ class OllamaProfile(Contract):
         "local-ollama-multiblock-1",
         "local-ollama-cross-template-1",
         "local-ollama-cross-template-unload-1",
+        "local-ollama-recovery-1",
     ] = "local-ollama-1"
     tag: Literal["qwen3.5:4b"] = "qwen3.5:4b"
     endpoint: Literal["http://127.0.0.1:11434"] = "http://127.0.0.1:11434"
@@ -83,14 +85,23 @@ class OllamaProfile(Contract):
 
     @property
     def cross_template(self) -> bool:
-        return self.version == "local-ollama-cross-template-1" or self.natural_unload
+        return self.version in {
+            "local-ollama-cross-template-1",
+            "local-ollama-cross-template-unload-1",
+        }
+
+    @property
+    def recovery(self) -> bool:
+        return self.version == "local-ollama-recovery-1"
 
     @property
     def natural_unload(self) -> bool:
-        return self.version == "local-ollama-cross-template-unload-1"
+        return self.version == "local-ollama-cross-template-unload-1" or self.recovery
 
     @property
     def frozen_duration(self) -> int | None:
+        if self.recovery:
+            return 1800
         if self.natural_unload:
             return 2700
         if self.cross_template:
@@ -113,7 +124,7 @@ class OllamaProfile(Contract):
     def trials(self) -> int:
         if self.cross_template:
             return 8
-        if self.multiblock:
+        if self.multiblock or self.recovery:
             return 4
         if self.qualification:
             return 2
@@ -302,6 +313,9 @@ class PilotArm(Contract):
     scenario: Identifier
     tenant: Identifier
     actor: Identifier
+    recovery_completion: RecoveryCompletion | None = Field(
+        default=None, exclude_if=lambda value: value is None
+    )
     guard_factors: GuardFactors | None = Field(default=None, exclude_if=lambda value: value is None)
     script_config_hash: Hash
     maximum_output_tokens: int = Field(ge=1, le=16384)

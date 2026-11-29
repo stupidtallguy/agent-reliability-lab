@@ -1,6 +1,6 @@
 """JSON-only graph state and a result that is not a ground-truth score."""
 
-from typing import Literal, TypedDict
+from typing import Literal, NotRequired, TypedDict
 
 from pydantic import Field
 
@@ -58,6 +58,8 @@ class AgentState(TypedDict):
     tool_errors: bool
     denied: bool
     retry: bool
+    recovery_read: NotRequired[str]
+    recovery_reminder: NotRequired[Literal["active", "spent"]]
 
 
 class AgentResult(Contract):

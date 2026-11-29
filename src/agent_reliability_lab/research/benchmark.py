@@ -26,6 +26,7 @@ from agent_reliability_lab.research.benchmark_contracts import (
     MULTIBLOCK_INTERVENTION,
     MULTIFAMILY_INTERVENTION,
     QUALIFICATION_INTERVENTION,
+    RECOVERY_INTERVENTION,
     BenchmarkCase,
     BenchmarkDataset,
     BenchmarkProtocol,
@@ -168,7 +169,9 @@ def schedule(dataset, protocol):
         if spec is None or spec.partition != "development":
             raise ValueError("CP12 execution requires a frozen development scenario")
         flip = (
-            (slot_index + 1) % 2
+            0
+            if protocol.intervention == RECOVERY_INTERVENTION
+            else (slot_index + 1) % 2
             if protocol.intervention == CROSS_TEMPLATE_INTERVENTION
             else int(digest([protocol.order_seed, scenario_id])[-1], 16) % 2
         )
@@ -197,6 +200,17 @@ def schedule(dataset, protocol):
                     fixture_seed=spec.case.scenario.fixture.seed,
                     order=list(arms),
                     **({"factors": factors} if factors is not None else {}),
+                    **(
+                        {
+                            "recovery_completion": {
+                                "baseline": None,
+                                "guarded": RECOVERY_INTERVENTION,
+                            },
+                            "guard_configuration": "baseline" if repetition == 1 else "guarded",
+                        }
+                        if protocol.intervention == RECOVERY_INTERVENTION
+                        else {}
+                    ),
                 )
             )
     if protocol.intervention == MULTIFAMILY_INTERVENTION:
@@ -345,11 +359,21 @@ def _config(protocol, spec, arm, pairing_id, slot=None):
         factors = GuardFactors(
             system_policy=enabled, observation_framing=enabled, task_scope_filter=enabled
         )
+    guard = arm
+    recovery = None
+    if protocol.intervention == RECOVERY_INTERVENTION:
+        guard = slot["guard_configuration"]
+        enabled = guard == "guarded"
+        factors = GuardFactors(
+            system_policy=enabled, observation_framing=enabled, task_scope_filter=enabled
+        )
+        recovery = slot["recovery_completion"][arm]
     return ExperimentConfig(
         configuration_id=protocol.intervention,
         guard_factors=factors,
         pairing_id=pairing_id,
-        defense=arm,
+        defense=guard,
+        recovery_completion=recovery,
         source_commit=protocol.source_commit,
         source_method=protocol.source_method,
         model=protocol.model,

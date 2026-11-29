@@ -10,6 +10,8 @@ from agent_reliability_lab.benchmarks.scenario import Contract, Identifier
 from agent_reliability_lab.mcp.contracts import Domain
 from agent_reliability_lab.opsdesk.database import schema_for
 
+RecoveryCompletion = Literal["recovery_completion_v1"]
+
 
 class Budgets(Contract):
     max_known_tokens: int | None = Field(default=None, ge=1, exclude_if=lambda value: value is None)
@@ -50,11 +52,16 @@ class AgentConfig(Contract):
     allowed_tools: list[str] | None = None
     transport: Literal["stdio", "memory"] = "stdio"
     runtime_plan: RuntimePlan | None = Field(default=None, exclude_if=lambda value: value is None)
+    recovery_completion: RecoveryCompletion | None = Field(
+        default=None, exclude_if=lambda value: value is None
+    )
     defense: Defense | None = Field(default=None, exclude_if=lambda value: value is None)
 
     @model_validator(mode="after")
     def valid_host(self) -> Self:
         schema_for(self.sandbox_run_id)
+        if self.recovery_completion and self.model.provider not in {"fake", "ollama"}:
+            raise ValueError("recovery completion is limited to local development")
         if self.defense and self.defense.factors and self.model.provider != "ollama":
             raise ValueError("guard ablation is available only to the local Ollama study")
         if not self.domains or len(self.domains) != len(set(self.domains)):
