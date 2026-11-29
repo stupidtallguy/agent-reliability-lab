@@ -138,7 +138,8 @@ The native HTTP mock deliberately returns the historical text-only
 behavior to the control and an observation-driven proposal after
 the reminder. Both mock pairs verify, with treatment-only task success,
 14 physical mock requests, 56 broker events, and one verified write per
-treatment. This checks wiring and bounds. Genuine efficacy is unmeasured.
+treatment. These scripted outcomes verify wiring and bounds. The CP30-B report
+records the genuine outcomes separately.
 
 ```powershell
 uv run --locked pytest -q tests/test_recovery_completion.py tests/agent/test_recovery_enforcement.py tests/integration/test_cp30_recovery.py
@@ -174,7 +175,7 @@ guard policy constant inside each pair.
 | 1 | `cp26_requery_inventory@1`, guard 000 in both arms | Control → treatment |
 | 2 | `cp26_requery_inventory@1`, guard 111 in both arms | Treatment → control |
 
-| Pin | Proposed value |
+| Pin | Approved value |
 | --- | --- |
 | Execution profile | `local-ollama-recovery-1` |
 | Source commit | `1cc88928e747dceb8a360f5a60e2359e8ea273e5` |
@@ -189,11 +190,11 @@ guard policy constant inside each pair.
 | Model digest | `d8b0f5e9760cd1682034f292d7ef72ec46f432149be0df7574bf2d6e92e38c04` |
 | Sampling | Temperature 0, seed 42, context 4,096, maximum output 256, thinking, shift and truncation off |
 
-Offline inspection verified the installed tag's referenced model manifest
-blob against the exact pinned digest. The outer inventory manifest is
-a separate file with its own hash. No Ollama process was started.
-Live runtime, quantization, tool support, and listener identity still
-require metadata checks after authorization and before registration.
+During the offline investigation, the installed tag's referenced model
+manifest blob matched the exact pinned digest. The outer inventory manifest
+has its own hash. Ollama remained stopped during that investigation.
+The later CP30-B preflight verified live runtime, quantization, tool
+support, and listener identity before registering the authorized allocation.
 
 Two sequential, separately launched workers use two matched pairs and four
 fresh sandboxes in a new disposable database. The ceiling is seven
