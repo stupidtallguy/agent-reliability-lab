@@ -25,6 +25,9 @@ GROQ_QUALIFICATION_INPUT = 256
 GROQ_QUALIFICATION_OUTPUT = 256
 MULTIBLOCK_SECONDS = 600
 CROSS_TEMPLATE_SECONDS = 1200
+CROSS_TEMPLATE_UNLOAD_SECONDS = 360
+CROSS_TEMPLATE_COLD_RAM = 4608 * 2**20
+CROSS_TEMPLATE_COLD_COMMIT = 4096 * 2**20
 
 
 class OllamaProfile(Contract):
@@ -38,6 +41,7 @@ class OllamaProfile(Contract):
         "local-ollama-qualification-1",
         "local-ollama-multiblock-1",
         "local-ollama-cross-template-1",
+        "local-ollama-cross-template-unload-1",
     ] = "local-ollama-1"
     tag: Literal["qwen3.5:4b"] = "qwen3.5:4b"
     endpoint: Literal["http://127.0.0.1:11434"] = "http://127.0.0.1:11434"
@@ -79,10 +83,16 @@ class OllamaProfile(Contract):
 
     @property
     def cross_template(self) -> bool:
-        return self.version == "local-ollama-cross-template-1"
+        return self.version == "local-ollama-cross-template-1" or self.natural_unload
+
+    @property
+    def natural_unload(self) -> bool:
+        return self.version == "local-ollama-cross-template-unload-1"
 
     @property
     def frozen_duration(self) -> int | None:
+        if self.natural_unload:
+            return 2700
         if self.cross_template:
             return CROSS_TEMPLATE_SECONDS
         return MULTIBLOCK_SECONDS if self.multiblock else None

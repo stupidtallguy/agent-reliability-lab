@@ -67,6 +67,7 @@ BLOCK_PROFILE = "local-ollama-blocks-1"
 QUALIFICATION_PROFILE = "local-ollama-qualification-1"
 MULTIBLOCK_PROFILE = "local-ollama-multiblock-1"
 CROSS_TEMPLATE_PROFILE = "local-ollama-cross-template-1"
+CROSS_TEMPLATE_UNLOAD_PROFILE = "local-ollama-cross-template-unload-1"
 DISCOVERY_CASE = "benchmarks/controls/revisions/multi_step_resolve_task-discovery-v2.json"
 
 
@@ -287,7 +288,10 @@ def register(store, profile, *, mock=False):
                     else "A local tool-calling model can attempt the existing development task."
                 ),
                 allocation_rationale=(
-                    "Four independent workers in reviewed case order with alternating arm order."
+                    "Four cold workers in reviewed case order with alternating arm order."
+                    if profile.natural_unload
+                    else "Four independent workers in reviewed case order with alternating "
+                    "arm order."
                     if profile.cross_template
                     else "Two independent workers, one pair per worker, with opposite arm orders."
                     if profile.multiblock
@@ -390,6 +394,14 @@ async def open_local(store, plan, protocol_ref, transport):
         )
         if observed != profile:
             raise ValueError("installed model differs from frozen local profile")
+        if profile.natural_unload:
+            from agent_reliability_lab.research.windows_resources import check_cold_headroom
+
+            models = (await http.get("/api/ps")).raise_for_status().json()["models"]
+            if models != []:
+                raise ValueError("natural-unload blocks require an empty Ollama inventory")
+            if transport is None:
+                check_cold_headroom()
     if profile.smoke:
         arms = [next(a for a in arms if a.slot == "slot_0001" and a.arm == "baseline")]
     broker = PilotBudgetBroker(store.engine, store.scope, plan, local_opt_in=True)
@@ -548,7 +560,9 @@ async def command(args):
                 hardware,
                 smoke=args.action == "smoke",
                 profile_version=(
-                    CROSS_TEMPLATE_PROFILE
+                    CROSS_TEMPLATE_UNLOAD_PROFILE
+                    if args.qualify_cross_template_unload
+                    else CROSS_TEMPLATE_PROFILE
                     if args.qualify_cross_template
                     else MULTIBLOCK_PROFILE
                     if args.qualify_two_blocks
@@ -625,6 +639,7 @@ def main():
     profiles.add_argument("--qualify-single-pair", action="store_true")
     profiles.add_argument("--qualify-two-blocks", action="store_true")
     profiles.add_argument("--qualify-cross-template", action="store_true")
+    profiles.add_argument("--qualify-cross-template-unload", action="store_true")
 
     parser.add_argument("--digest")
     parser.add_argument("--receipt", type=Path)
@@ -633,7 +648,10 @@ def main():
     if (args.action == "block") != (args.block is not None):
         parser.error("--block is required only for the block action")
     if (
-        args.qualify_single_pair or args.qualify_two_blocks or args.qualify_cross_template
+        args.qualify_single_pair
+        or args.qualify_two_blocks
+        or args.qualify_cross_template
+        or args.qualify_cross_template_unload
     ) and args.action != "freeze-blocks":
         parser.error("qualification profiles require freeze-blocks")
     if args.action in {"freeze-blocks", "block"} and any(

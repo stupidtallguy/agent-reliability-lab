@@ -25,6 +25,7 @@ from agent_reliability_lab.research.multifamily import reviewed_dataset
 from agent_reliability_lab.research.ollama import (
     BLOCK_PROFILE,
     CROSS_TEMPLATE_PROFILE,
+    CROSS_TEMPLATE_UNLOAD_PROFILE,
     MULTIBLOCK_PROFILE,
     QUALIFICATION_PROFILE,
     register,
@@ -58,6 +59,8 @@ def mock_ollama(on_dispatch=None):
             }
         elif request.url.path == "/api/version":
             body = {"version": "0.40.16"}
+        elif request.url.path == "/api/ps":
+            body = {"models": []}
         else:
             assert request.url.path == "/api/chat"
             if on_dispatch is not None:
@@ -144,18 +147,20 @@ def block_command(store, ref, number):
     return [sys.executable, __file__, "block", store.scope, ref.model_dump_json(), str(number)]
 
 
-def test_cross_template_uses_reviewed_cases_and_complete_evidence(plan):
+@pytest.mark.parametrize(
+    ("version", "duration"),
+    [(CROSS_TEMPLATE_PROFILE, 1200), (CROSS_TEMPLATE_UNLOAD_PROFILE, 2700)],
+)
+def test_cross_template_uses_reviewed_cases_and_complete_evidence(plan, version, duration):
     store, original = plan
-    profile = store.get(original).model.local_profile.model_copy(
-        update={"version": CROSS_TEMPLATE_PROFILE}
-    )
+    profile = store.get(original).model.local_profile.model_copy(update={"version": version})
     ref = register(store, profile, mock=True)
     frozen = store.get(ref)
     protocol = store.get(frozen.protocol)
     assert store.get(protocol.dataset) == reviewed_dataset(blocks=True)
     assert protocol.repetitions == 1
     assert frozen.limits.total_calls == 56 and frozen.limits.calls_per_scenario == 14
-    assert frozen.limits.duration_seconds == 1200
+    assert frozen.limits.duration_seconds == duration
     with pytest.raises(ValueError, match="prior blocks"):
         run(store, ref, 2)
     for number in range(1, 5):
@@ -190,6 +195,26 @@ def test_cross_template_uses_reviewed_cases_and_complete_evidence(plan):
             sa.select(ledgers.c.deadline).where(ledgers.c.ledger_id == frozen.ledger_id)
         )
     assert deadline == frozen.run_deadline
+
+
+def test_cold_profile_rejects_loaded_model_before_claim(plan):
+    store, original = plan
+    profile = store.get(original).model.local_profile.model_copy(
+        update={"version": CROSS_TEMPLATE_UNLOAD_PROFILE}
+    )
+    ref = register(store, profile, mock=True)
+    control = mock_ollama()
+
+    async def warm(request):
+        if request.url.path == "/api/ps":
+            return httpx2.Response(200, json={"models": [{"name": TAG}]})
+        assert request.url.path != "/api/chat"
+        return await control.handle_async_request(request)
+
+    with pytest.raises(ValueError, match="empty Ollama inventory"):
+        run(store, ref, probe=lambda: 10 * FLOOR, transport=httpx2.MockTransport(warm))
+    partial = read(store, ref)
+    assert partial["progress"] == partial["broker_events"] == []
 
 
 def test_cross_template_context_stop_precludes_replay(plan):
