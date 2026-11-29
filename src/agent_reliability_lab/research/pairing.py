@@ -57,7 +57,6 @@ def verify_pair(store, baseline_id, guarded_id, oracle_reference):
     if left_configuration in {
         MULTIFAMILY_INTERVENTION,
         QUALIFICATION_INTERVENTION,
-        RECOVERY_INTERVENTION,
         MULTIBLOCK_INTERVENTION,
         CROSS_TEMPLATE_INTERVENTION,
     } and left_configuration == configs[1].get("configuration_id"):
