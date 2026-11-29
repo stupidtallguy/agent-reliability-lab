@@ -307,3 +307,19 @@ def test_trial_pairing_uses_exact_pinned_score_among_multiple_revisions():
     }
     assert trial_matches_score(both, score, trial)
     assert not trial_matches_score(both, second, trial)
+
+
+@pytest.mark.parametrize("page", ["Execution Traces", "Security & Attacks", "Reports & Evaluators"])
+def test_evidence_pages_label_selected_model_and_purpose(monkeypatch, page):
+    def local_report(self, _):
+        self.document["manifest"].update(
+            purpose="live_evaluation",
+            config={"model": {"provider": "ollama", "model_id": "qwen3.5:4b"}},
+        )
+        return self.document
+
+    monkeypatch.setattr(MemoryView, "report", local_report)
+    at = AppTest.from_function(app).run()
+    at.sidebar.radio[0].set_value(page).run()
+    assert not at.exception
+    assert any(text.value == "Local-model evaluation · qwen3.5:4b" for text in at.text)
