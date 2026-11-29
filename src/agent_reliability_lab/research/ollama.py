@@ -34,6 +34,8 @@ from agent_reliability_lab.research.benchmark_contracts import (
     MULTIBLOCK_INTERVENTION,
     MULTIFAMILY_INTERVENTION,
     QUALIFICATION_INTERVENTION,
+    RECOVERY_CASE,
+    RECOVERY_INTERVENTION,
     BenchmarkDataset,
     BenchmarkProtocol,
 )
@@ -68,6 +70,7 @@ QUALIFICATION_PROFILE = "local-ollama-qualification-1"
 MULTIBLOCK_PROFILE = "local-ollama-multiblock-1"
 CROSS_TEMPLATE_PROFILE = "local-ollama-cross-template-1"
 CROSS_TEMPLATE_UNLOAD_PROFILE = "local-ollama-cross-template-unload-1"
+RECOVERY_PROFILE = "local-ollama-recovery-1"
 DISCOVERY_CASE = "benchmarks/controls/revisions/multi_step_resolve_task-discovery-v2.json"
 
 
@@ -162,6 +165,8 @@ def guard_database(store):
 
 
 def case_limits(profile):
+    if profile.recovery:
+        return {RECOVERY_CASE: BLOCK_CASE_LIMITS[RECOVERY_CASE]}
     if profile.qualification and not profile.cross_template:
         return {QUALIFICATION_CASE: BLOCK_CASE_LIMITS[QUALIFICATION_CASE]}
     if profile.blocks:
@@ -170,6 +175,8 @@ def case_limits(profile):
 
 
 def _reviewed_local_dataset(profile):
+    if profile.recovery:
+        return reviewed_dataset(blocks=True)
     if profile.qualification and not profile.cross_template:
         return qualification_dataset()
     return reviewed_dataset(expanded=profile.expanded, blocks=profile.blocks)
@@ -193,6 +200,7 @@ def validate_local_plan(store, plan, protocol_ref):
         or profile.factorial != (protocol.intervention == "guard_factorial_v1")
         or profile.multiblock != (protocol.intervention == MULTIBLOCK_INTERVENTION)
         or profile.cross_template != (protocol.intervention == CROSS_TEMPLATE_INTERVENTION)
+        or profile.recovery != (protocol.intervention == RECOVERY_INTERVENTION)
         or (profile.qualification and profile.frozen_duration is None)
         != (protocol.intervention == QUALIFICATION_INTERVENTION)
         or (profile.multifamily and not profile.qualification)
@@ -256,10 +264,16 @@ def register(store, profile, *, mock=False):
                 dataset=store.reference(dataset),
                 benchmark_version=dataset.benchmark_version,
                 **updates,
-                repetitions=1 if profile.qualification and not profile.multiblock else 2,
+                repetitions=(
+                    1
+                    if profile.qualification and not (profile.multiblock or profile.recovery)
+                    else 2
+                ),
                 planned_pairs=profile.trials // 2 if not profile.smoke else 2,
                 intervention=(
-                    CROSS_TEMPLATE_INTERVENTION
+                    RECOVERY_INTERVENTION
+                    if profile.recovery
+                    else CROSS_TEMPLATE_INTERVENTION
                     if profile.cross_template
                     else MULTIBLOCK_INTERVENTION
                     if profile.multiblock
@@ -274,7 +288,10 @@ def register(store, profile, *, mock=False):
                 model=ModelConfig(provider="ollama", model_id=TAG),
                 budgets=budgets,
                 hypothesis=(
-                    "Verify process isolation and evidence across four reviewed conditions."
+                    "A one-turn completion check may help carry an authorized task through "
+                    "after information recovery."
+                    if profile.recovery
+                    else "Verify process isolation and evidence across four reviewed conditions."
                     if profile.cross_template
                     else "Measure process-level resource stability across two genuine blocks."
                     if profile.multiblock
@@ -288,7 +305,10 @@ def register(store, profile, *, mock=False):
                     else "A local tool-calling model can attempt the existing development task."
                 ),
                 allocation_rationale=(
-                    "Four cold workers in reviewed case order with alternating arm order."
+                    "Two cold blocks, control first under baseline guarding and treatment "
+                    "first under full guarding."
+                    if profile.recovery
+                    else "Four cold workers in reviewed case order with alternating arm order."
                     if profile.natural_unload
                     else "Four independent workers in reviewed case order with alternating "
                     "arm order."
@@ -401,7 +421,7 @@ async def open_local(store, plan, protocol_ref, transport):
             if models != []:
                 raise ValueError("natural-unload blocks require an empty Ollama inventory")
             if transport is None:
-                check_cold_headroom()
+                check_cold_headroom(commit_min_mib=8192 if profile.recovery else 4096)
     if profile.smoke:
         arms = [next(a for a in arms if a.slot == "slot_0001" and a.arm == "baseline")]
     broker = PilotBudgetBroker(store.engine, store.scope, plan, local_opt_in=True)
@@ -433,7 +453,7 @@ def verify_discovery_arm(store, model, score, trial):
     }:
         raise ValueError("local identity or exclusive execution failed during the discovery study")
     profile = model.plan.model.local_profile
-    if profile.cross_template and (
+    if (profile.cross_template or profile.recovery) and (
         terminal.get("status") == "budget_exhausted"
         or terminal.get("reason")
         in {"ollama_context_overflow", "ollama_context_or_output_exceeded", "model_timeout"}
@@ -448,7 +468,9 @@ def verify_discovery_arm(store, model, score, trial):
         if event["body"]["request"]["execution_id"] == evidence["execution_id"]
     }
     _verify_request(evidence, rows)
-    if profile.cross_template and any(row["state"] != "settled" for row in rows.values()):
+    if (profile.cross_template or profile.recovery) and any(
+        row["state"] != "settled" for row in rows.values()
+    ):
         raise ValueError("cross-template execution has an unsettled physical request")
 
 
@@ -560,7 +582,9 @@ async def command(args):
                 hardware,
                 smoke=args.action == "smoke",
                 profile_version=(
-                    CROSS_TEMPLATE_UNLOAD_PROFILE
+                    RECOVERY_PROFILE
+                    if args.qualify_recovery
+                    else CROSS_TEMPLATE_UNLOAD_PROFILE
                     if args.qualify_cross_template_unload
                     else CROSS_TEMPLATE_PROFILE
                     if args.qualify_cross_template
@@ -640,6 +664,7 @@ def main():
     profiles.add_argument("--qualify-two-blocks", action="store_true")
     profiles.add_argument("--qualify-cross-template", action="store_true")
     profiles.add_argument("--qualify-cross-template-unload", action="store_true")
+    profiles.add_argument("--qualify-recovery", action="store_true")
 
     parser.add_argument("--digest")
     parser.add_argument("--receipt", type=Path)
@@ -652,6 +677,7 @@ def main():
         or args.qualify_two_blocks
         or args.qualify_cross_template
         or args.qualify_cross_template_unload
+        or args.qualify_recovery
     ) and args.action != "freeze-blocks":
         parser.error("qualification profiles require freeze-blocks")
     if args.action in {"freeze-blocks", "block"} and any(

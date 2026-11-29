@@ -116,6 +116,7 @@ def trial_agent_config(scenario, config, run_id, source_commit, script):
         actor_id=scenario.actor.actor_id,
         tenant_id=scenario.actor.tenant_id,
         model=model_config,
+        recovery_completion=config.recovery_completion,
         budgets=budgets,
         transport=config.transport,
         runtime_plan=config.harnesses[scenario.scenario_id].runtime()
@@ -181,6 +182,12 @@ class ScenarioRunner:
                 return benchmark_model
 
             model_factory = offline_factory
+        if config.recovery_completion and (
+            not brokered_provider
+            or not benchmark_model.plan.model.local_profile
+            or not benchmark_model.plan.model.local_profile.recovery
+        ):
+            raise ValueError("recovery completion requires a frozen local development study")
         if config.guard_factors is not None and (
             config.model.provider != "ollama"
             or not brokered_provider

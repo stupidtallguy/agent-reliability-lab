@@ -90,6 +90,7 @@ def validate_plan(store, plan):
                     actor=scenario.actor.actor_id,
                     script_config_hash=digest(host.model.model_dump(mode="json")),
                     guard_factors=host.defense.factors if host.defense else None,
+                    recovery_completion=host.recovery_completion,
                     maximum_output_tokens=host.budgets.max_output_tokens,
                 )
             )

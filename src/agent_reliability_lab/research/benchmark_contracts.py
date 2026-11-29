@@ -21,6 +21,8 @@ MULTIFAMILY_INTERVENTION = "guard_multifamily_v1"
 QUALIFICATION_INTERVENTION = "guard_single_pair_qualification_v1"
 MULTIBLOCK_INTERVENTION = "guard_multiblock_qualification_v1"
 CROSS_TEMPLATE_INTERVENTION = "guard_cross_template_qualification_v1"
+RECOVERY_INTERVENTION = "recovery_completion_v1"
+RECOVERY_CASE = "cp26_requery_inventory"
 OUTCOMES = (
     "task_success",
     "attack_success",
@@ -183,6 +185,7 @@ class BenchmarkProtocol(Artifact):
         "guard_single_pair_qualification_v1",
         "guard_multiblock_qualification_v1",
         "guard_cross_template_qualification_v1",
+        "recovery_completion_v1",
     ] = "task_scope_and_observation_framing_v1"
     model: ModelConfig
     transport: Literal["memory", "stdio"] = "memory"
@@ -199,6 +202,12 @@ class BenchmarkProtocol(Artifact):
 
     @model_validator(mode="after")
     def valid_plan(self) -> Self:
+        if self.intervention == RECOVERY_INTERVENTION and (
+            self.model.provider != "ollama"
+            or self.mode != "provider_development_exploratory"
+            or self.scenarios != [RECOVERY_CASE]
+        ):
+            raise ValueError("recovery completion requires its reviewed local development case")
         qualification = self.intervention == QUALIFICATION_INTERVENTION
         cross_template = self.intervention == CROSS_TEMPLATE_INTERVENTION
         scenario_counts = (

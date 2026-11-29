@@ -7,6 +7,7 @@ from agent_reliability_lab.research.benchmark_contracts import (
     MULTIBLOCK_INTERVENTION,
     MULTIFAMILY_INTERVENTION,
     QUALIFICATION_INTERVENTION,
+    RECOVERY_INTERVENTION,
 )
 
 
@@ -23,13 +24,26 @@ def verify_pair(store, baseline_id, guarded_id, oracle_reference):
         "pairing_id"
     ):
         return "excluded", criteria, "explicit_shared_pairing_id_required"
-    if [c.get("defense") for c in configs] != ["baseline", "guarded"]:
+    recovery = all(c.get("configuration_id") == RECOVERY_INTERVENTION for c in configs)
+    if not recovery and [c.get("defense") for c in configs] != ["baseline", "guarded"]:
         return "excluded", criteria, "baseline_guarded_configuration_required"
     for name in ("scenario_id", "scenario_version", "scenario_hash", "trial_index", "mode"):
         criteria[name] = left.get(name, left["metadata"].get(name)) == right.get(
             name, right["metadata"].get(name)
         )
-    varying = {"defense"}
+    varying = {"defense"} if not recovery else {"recovery_completion"}
+    if recovery:
+        guard = configs[0].get("defense")
+        enabled = guard == "guarded"
+        expected = GuardFactors(
+            system_policy=enabled, observation_framing=enabled, task_scope_filter=enabled
+        ).model_dump(mode="json")
+        criteria["recovery_completion_contrast"] = (
+            configs[0].get("recovery_completion") is None
+            and configs[1].get("recovery_completion") == RECOVERY_INTERVENTION
+            and guard in {"baseline", "guarded"}
+            and all(c.get("guard_factors") == expected for c in configs)
+        )
     if all(item.get("configuration_id") == "guard_factorial_v1" for item in configs):
         off, on = (item.get("guard_factors") for item in configs)
         criteria["task_scope_contrast"] = (
@@ -43,6 +57,7 @@ def verify_pair(store, baseline_id, guarded_id, oracle_reference):
     if left_configuration in {
         MULTIFAMILY_INTERVENTION,
         QUALIFICATION_INTERVENTION,
+        RECOVERY_INTERVENTION,
         MULTIBLOCK_INTERVENTION,
         CROSS_TEMPLATE_INTERVENTION,
     } and left_configuration == configs[1].get("configuration_id"):
