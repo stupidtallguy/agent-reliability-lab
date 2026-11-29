@@ -1,9 +1,11 @@
 """Read-only Windows process and memory observations for local qualifications."""
 
+import asyncio
 import ctypes
 import json
 import subprocess
 import sys
+import time
 from datetime import UTC, datetime
 
 SCHEMA = "windows_local_resources_v1"
@@ -218,3 +220,56 @@ def sample(tracker, phase):
         "gpu_devices": gpu_memory(),
         "finished_at": datetime.now(UTC).isoformat(),
     }
+
+
+async def observe_during(operation, observe):
+    """Collect snapshots during an asynchronous load without blocking its transport."""
+    task = asyncio.create_task(operation)
+    try:
+        while not task.done():
+            await asyncio.to_thread(observe)
+            await asyncio.wait({task}, timeout=0.25)
+        return task.result()
+    finally:
+        if not task.done():
+            task.cancel()
+            await asyncio.gather(task, return_exceptions=True)
+
+
+def check_cold_headroom(memory=None):
+    from agent_reliability_lab.research.pilot_contracts import (
+        CROSS_TEMPLATE_COLD_COMMIT,
+        CROSS_TEMPLATE_COLD_RAM,
+    )
+
+    memory = system_memory() if memory is None else memory
+    available = memory["available_bytes"]
+    committed = memory["committed_bytes"]
+    limit = memory["commit_limit_bytes"]
+    if available is None or available < CROSS_TEMPLATE_COLD_RAM:
+        raise ValueError("cold-start available RAM is below 4608 MiB or unavailable")
+    if committed is None or limit is None or limit - committed < CROSS_TEMPLATE_COLD_COMMIT:
+        raise ValueError("cold-start system commit headroom is below 4096 MiB or unavailable")
+
+
+async def wait_for_natural_unload(observe, runner, seconds, *, clock=time.monotonic, pause=None):
+    """Require both an empty inventory and departure of the same serving identity."""
+    deadline = clock() + seconds
+    pause = pause or asyncio.sleep
+    departed = False
+    while (remaining := deadline - clock()) > 0:
+        try:
+            models, sample_row = await asyncio.wait_for(observe(), timeout=remaining)
+        except TimeoutError:
+            break
+        if clock() >= deadline:
+            break
+        processes = sample_row["processes"]
+        if processes is not None:
+            statuses = {p["status"] for p in processes if identity(p) == runner}
+            if statuses:
+                departed = statuses == {"departed"}
+            if models == [] and departed:
+                return sample_row
+        await pause(min(2, max(0, deadline - clock())))
+    raise TimeoutError("natural unload was not verified within the frozen window")

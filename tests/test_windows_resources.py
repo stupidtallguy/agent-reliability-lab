@@ -1,4 +1,8 @@
+import asyncio
 import json
+from threading import Event
+
+import pytest
 
 from agent_reliability_lab.research import windows_resources
 from agent_reliability_lab.research.windows_resources import ProcessTracker
@@ -62,3 +66,59 @@ def test_inaccessible_windows_metrics_normalize_to_unknown(monkeypatch):
     (row,) = windows_resources.process_inventory()
     assert row["working_set_bytes"] is None
     assert row["private_bytes"] == 0
+
+
+def test_observer_samples_before_the_async_load_completes():
+    reached = Event()
+
+    async def load():
+        assert await asyncio.to_thread(reached.wait, 2)
+        return "loaded"
+
+    assert asyncio.run(windows_resources.observe_during(load(), reached.set)) == "loaded"
+
+
+def test_cold_headroom_fails_on_missing_commit_or_low_ram():
+    good = dict(available_bytes=4608 * 2**20, committed_bytes=0, commit_limit_bytes=4096 * 2**20)
+    windows_resources.check_cold_headroom(good)
+    with pytest.raises(ValueError, match="4608 MiB"):
+        windows_resources.check_cold_headroom(good | {"available_bytes": 4608 * 2**20 - 1})
+    with pytest.raises(ValueError, match="4096 MiB"):
+        windows_resources.check_cold_headroom(good | {"committed_bytes": None})
+
+
+def test_natural_unload_requires_empty_inventory_and_departure_with_matching_identity():
+    runner = process(4, 3, 3, "llama-server.exe")
+    reused = process(4, 3, 4, "llama-server.exe")
+    samples = iter(
+        [
+            ([], {"processes": [runner | {"status": "observed"}]}),
+            ([{"name": "loaded"}], {"processes": [runner | {"status": "departed"}]}),
+            ([], {"processes": None}),
+            ([], {"processes": [reused | {"status": "observed"}]}),
+        ]
+    )
+
+    async def observe():
+        return next(samples)
+
+    async def pause(_):
+        pass
+
+    checked = asyncio.run(
+        windows_resources.wait_for_natural_unload(
+            observe, windows_resources.identity(runner), 10, clock=lambda: 0, pause=pause
+        )
+    )
+    assert checked["processes"][0]["created_at"] == reused["created_at"]
+
+    async def still_loaded():
+        return [{"name": "loaded"}], {"processes": []}
+
+    clock = iter([0, 1, 2])
+    with pytest.raises(TimeoutError):
+        asyncio.run(
+            windows_resources.wait_for_natural_unload(
+                still_loaded, windows_resources.identity(runner), 2, clock=lambda: next(clock)
+            )
+        )
