@@ -82,6 +82,10 @@ def purpose(record):
     value = record.get("purpose")
     if value == "scripted_infrastructure_validation" and record.get("demonstration") is True:
         return "Synthetic demonstration"
+    if value == "live_evaluation":
+        model = (record.get("config") or {}).get("model") or {}
+        if model.get("provider") == "ollama":
+            return "Local-model evaluation"
     return (
         PURPOSES.get(value, "Purpose unavailable")
         if isinstance(value, str)

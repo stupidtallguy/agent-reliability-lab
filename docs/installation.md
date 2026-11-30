@@ -1,8 +1,10 @@
 # Windows, Linux and macOS installation
 
-Supported: CPython 3.11/3.12, uv 0.13.7, Docker Desktop with Linux containers on
-Windows/macOS or Docker Engine with Compose on Linux. Clone the public repository.
-Keep credentials and private benchmark inputs outside the tracked tree.
+Use CPython 3.11 or 3.12, uv 0.13.7 and Docker Compose with Linux containers.
+The [release checklist](release-readiness-v1.1.0.md) tracks Windows and hosted
+Linux checks. macOS follows the POSIX setup with Docker Desktop and has not
+been verified for this candidate. Keep credentials and private benchmark inputs
+outside the tracked tree.
 
 ```console
 git clone https://github.com/stupidtallguy/agent-reliability-lab.git

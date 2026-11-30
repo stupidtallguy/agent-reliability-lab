@@ -12,6 +12,7 @@ from agent_reliability_lab.dashboard.design import (
     exact_refs,
     fields,
     header,
+    purpose,
     short_ref,
     styles,
     timestamp,
@@ -35,7 +36,7 @@ DESCRIPTIONS = {
     "Overview": "Explore task performance, security outcomes, and evidence from a pinned cohort.",
     "Baseline vs Guarded": "Compare equivalent conditions using pinned scores and verified pairs.",
     "Experiments": "Search experiments and inspect frozen configurations, scenarios, and trials.",
-    "Execution Traces": "Follow model decisions, tool calls, responses, and recorded effects.",
+    "Execution Traces": "Inspect proposals, authorization, dispatch, and recorded effects.",
     "Security & Attacks": "Inspect injection plans, verified exposure, and committed effects.",
     "Reports & Evaluators": "Inspect scoring revisions and download the exact frozen report.",
     "Research & Data": "Explore dataset partitions, template families, pairs, and study records.",
@@ -54,7 +55,7 @@ def workspace():
     def sync(source, target):
         st.session_state[target] = st.session_state[source]
 
-    page = st.sidebar.radio(
+    st.sidebar.radio(
         "Workspace",
         PAGES,
         key="lab_workspace",
@@ -65,7 +66,6 @@ def workspace():
         return st.selectbox(
             "Workspace",
             PAGES,
-            index=PAGES.index(page),
             key="lab_mobile_workspace",
             on_change=sync,
             args=("lab_mobile_workspace", "lab_workspace"),
@@ -201,6 +201,13 @@ def render(view=None):
         document = report_selection(view, experiment, controls)
         if document is None:
             return
+        if page != "Overview":
+            manifest = document.get("manifest") or {}
+            model = (manifest.get("config") or {}).get("model") or {}
+            label = purpose(manifest)
+            if model.get("model_id"):
+                label += f" · {model['model_id']}"
+            st.text(label)
         if page == "Overview":
             with st.spinner("Loading inventory counts…"):
                 counts = view.counts()

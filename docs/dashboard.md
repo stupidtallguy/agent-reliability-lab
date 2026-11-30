@@ -36,9 +36,11 @@ Downloads serialize existing pinned reports in memory without saving database re
    held-out cases.
 
 Metrics belong to one selected report or pinned paired analysis. Inventory counts
-are separate. Synthetic demonstrations and scripted experiments have explicit purpose
-labels. Historical records without a demo marker retain their original purpose. Missing
-values appear as unavailable. Text previews are bounded and redacted JSON data.
+are separate. Synthetic demonstrations, scripted experiments and local-model records
+are labeled from their manifests. The trace, security and report workspaces show the
+selected model. Missing values appear as unavailable. Text previews are bounded and
+redacted. [Historical local-model studies](evidence-index.md) use archived evidence
+and sit outside the scripted demo store.
 
 This is a local developer interface, not production authentication. It must not be
 exposed to a LAN/public address. Streamlit telemetry is disabled by the launcher.

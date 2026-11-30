@@ -88,7 +88,19 @@ jobs:
       - name: Package and stack import smoke check
         run: |
           uv run --locked python -c "import agent_reliability_lab, fastapi, langgraph, mcp, psycopg, streamlit"
+          mkdir -p .local/packaging-probe/nested
+          touch .local/packaging-probe/nested/.env.example
           uv build
+          uv run --locked python - <<'PY'
+          from pathlib import Path, PurePosixPath
+          import tarfile
+
+          archive, = Path("dist").glob("*.tar.gz")
+          with tarfile.open(archive, "r:gz") as sdist:
+              entries = [PurePosixPath(member.name).parts[1:] for member in sdist.getmembers()]
+          assert not any(".local" in entry for entry in entries)
+          assert (".env.example",) in entries
+          PY
       - name: Install built wheel with locked dependencies in an isolated environment
         run: |
           uv venv --python python .local/ci-wheel

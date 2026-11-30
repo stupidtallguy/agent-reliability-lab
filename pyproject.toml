@@ -4,7 +4,7 @@ build-backend = "hatchling.build"
 
 [project]
 name = "agent-reliability-lab"
-version = "1.0.0"
+version = "1.1.0"
 description = "A reproducible lab for evaluating AI agent reliability, MCP tool use, failure recovery, and prompt-injection resilience."
 readme = "README.md"
 requires-python = ">=3.11,<3.13"
@@ -45,6 +45,27 @@ dev = ["pytest>=8,<10", "ruff>=0.14,<1", "jsonschema>=4.26,<5"]
 
 [tool.hatch.build.targets.wheel]
 packages = ["src/agent_reliability_lab"]
+
+[tool.hatch.build.targets.sdist]
+include = [
+  "/src",
+  "/docs",
+  "/tests",
+  "/benchmarks",
+  "/scripts",
+  "/.github/workflows",
+  "/.env.example",
+  "/.gitattributes",
+  "/.gitignore",
+  "/.python-version",
+  "/CHANGELOG.md",
+  "/CONTRIBUTING.md",
+  "/README.md",
+  "/SECURITY.md",
+  "/compose*.yaml",
+  "/pyproject.toml",
+  "/uv.lock",
+]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]

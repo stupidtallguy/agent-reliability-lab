@@ -1,6 +1,20 @@
 # Changelog
 
-## Unreleased
+## 1.1.0 — Portfolio release candidate
+
+- Document the completed platform and 85 scored genuine development trials, including
+  the negative recovery reminder experiment. Add a sanitized historical evidence
+  package, a technical case study, and screenshots of the scripted dashboard.
+- Make the selected trial's execution provenance and model visible in the trace,
+  security and report workspaces. Keep desktop and narrow-screen navigation synchronized.
+- Restrict the source distribution to public paths, and test against nested
+  ignored workspace files during the build.
+- Add exact-identity local Ollama development workflows, recovery and guard studies,
+  process-isolated block execution, read-only reconstruction and resource-safe stopping.
+- Add broker-gated Groq qualification with database-local quota and evidence isolation.
+  Groq and OpenAI network activation remain disabled.
+- Preserve the default evaluator 1.1.0, explicit candidate 1.7.0, renderer 2.2.0,
+  historical score contracts and dependency versions.
 
 - Add CP16 provider authorizations, read-only preflight, and a broker-gated SDK
   HTTP pathway verified with network-denied mocks. Keep paid transport locked.

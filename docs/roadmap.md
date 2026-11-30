@@ -1,14 +1,18 @@
 # Checkpoint roadmap
 
-Current engineering milestone: **0.9.0 / explicit evaluator 1.7.0 candidate**.
-The original checkpoint table and handoffs below are historical planning records.
-The read-only dashboard, deterministic demo, research workflows and packaging are now
-implemented. See checkpoint-9-validation.md for executed checks and
-release-readiness-v1.0.0.md for the current remaining gates. Neither a 100-case quota
-nor a live pilot is required to manufacture a software release; genuine held-out
-validation and research claims need independent human work.
+Current milestone: the **1.1.0 application release candidate**. The completed
+engineering scope includes the scripted demo, read-only dashboard, benchmark
+contracts, local-model execution and evidence verification. See the
+[release checklist](release-readiness-v1.1.0.md) for owner-controlled publication.
+The default evaluator is 1.1.0, and evaluator 1.7.0 remains an explicit candidate.
 
-Do not implement a later checkpoint until its scope is explicitly authorized.
+Independent held-out authoring and review, broader guard/recovery studies, and
+multi-model replication are optional future research. [Research readiness](research-readiness.md)
+· [Completed checkpoint index](checkpoint-index.md)
+
+## Historical planning record
+
+The table and handoffs below preserve previous checkpoint targets and decisions.
 
 | Checkpoint | Deliverables | Acceptance gate |
 | --- | --- | --- |

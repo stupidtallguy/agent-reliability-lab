@@ -1,55 +1,21 @@
-# Research readiness at application 1.0.0
+# Research readiness
 
-## Implemented engineering
+The 1.1.0 release candidate contains working development research infrastructure. The [85 scored genuine trials](research-findings.md) come from small local Qwen cohorts with overlapping templates. Independent human benchmark review and held-out execution have not occurred.
 
-The platform supports immutable oracle versions, reviewer declarations, exact-hash
-attestations, conflict declarations, disagreements/adjudication, frozen studies and
-amendments, composite dataset releases, equivalent-condition pairing, exact scoring
-revision selection and family-aware descriptive analysis. Candidate 1.7.0 requires
-complete implementation and experimental-unit identity. Reports retain selected
-score IDs/revisions, renderer identity and unresolved population slots.
+## Implemented and verified
 
-`opsdesk-lab review-workspace .local/review` exports authoring schemas and practical
-instructions. `opsdesk-research validate FILE` validates without database writes;
-`append FILE` is a trusted authorized registration action. Actual human submissions
-require explicit `--human-attestation`. Identity declarations are not external identity
-verification. Synthetic/machine attestations do not count as human approval.
+- Versioned synthetic fixtures and versioned state, response and trace oracles.
+- Oracle approval and amendment schemas with explicit declaration provenance. A machine or self-issued declaration does not establish independent review.
+- Frozen development protocols, compatible pair selection, score revision pins and reproducible reports.
+- Composite dataset snapshots, artifact sealing and cross-partition overlap audits. The original composite release contains 38 development cases and zero held-out.
+- Confirmatory allocation and power-planning infrastructure that uses the template family as the statistical unit and retains the assumption and uncertainty record.
+- Physical request and deadline accounting, local identity/resource gates, interrupted-run evidence and block reconstruction.
+- Deterministic mock validation for external adapters. The OpenAI and Groq activation locks remain disabled.
 
-The composite dataset release pins both partitions. Current coverage is **38 development
-scenarios and 0 held-out**. Cross-partition template/family/scenario disjointness is
-validated at registration. Empty held-out data establishes no held-out performance.
+The demo exposes seven matched scenario conditions with pinned evaluator 1.7.0 output. The software still defaults to evaluator 1.1.0. Candidate 1.7.0 requires complete implementation, dataset and experimental-unit identity. Unknown pairs remain distinct from excluded and inapplicable pairs. Reused trial identities cannot inflate sample size. [Statistical methodology](statistical-methodology.md) · [Evaluator 1.7.0](evaluator-1.7.md)
 
-The demo freezes seven matched scenario pairs with exact oracle/dataset/score
-references and an immutable analysis result. Not-applicable metric pairs are separate
-from in-scope unknowns. A pair alias or reused trial/execution cannot increase n.
-Analysis registration recomputes its selected-score result before append.
+## Optional research after the software release
 
-## Pending genuine research actions
+A confirmatory study would need independently authored and reviewed held-out templates, credible template-disjoint sampling, an explicit meaningful effect, a justified precision and power plan and a separate authorized execution. Broader guard/recovery conclusions would need distinct task families and more than one model. Private inputs must stay sealed outside Git. A lexical leakage pass is evidence of the automated checks it performs.
 
-- Independently authored and reviewed held-out template families.
-- Authorized preregistration with sample-size rationale, estimands, clustering,
-  stopping/exclusion criteria, uncertainty and sensitivity methods.
-- Separate explicit authorization for any optional live/paid model pilot.
-
-The [preregistration draft](preregistration-draft.md) leaves study parameters open
-where the project has no approved values. The dashboard shows pending study
-prerequisites. The scripted demonstration measures infrastructure behavior only.
-Oracle Review is optional for the software release and outside this milestone's scope.
-Evaluator 1.7.0 has engineering verification and remains a research candidate.
-
-## Trust and remaining limitations
-
-Read-only dashboard connections use PostgreSQL read-only transactions; least-privilege
-roles strengthen this boundary. Local launch context is trusted developer configuration,
-not production authentication. Hashes detect changes relative to a trusted frozen
-snapshot; a privileged administrator can alter data and recompute local hashes.
-No external execution authenticity follows from a local seal.
-
-Cross-directory legacy test helpers remain technical debt; new helpers reuse dedicated
-support modules rather than pytest fixtures through imports. Historical cases lacking
-explicit pairing identities remain unavailable for verified pairing. Old scorer predicates
-and renderer semantics remain frozen even where later candidates correct defects.
-Live request sealing/immutability remains bounded by the documented local database
-trust boundary and its prior trigger protections, not a remote provider attestation.
-
-See templates/README.md, statistical-methodology.md and release-readiness-v1.0.0.md.
+The [preregistration draft](preregistration-draft.md) leaves unsupported scientific assumptions open. `opsdesk-lab review-workspace` exports templates and authoring guidance. `opsdesk-research validate FILE` checks contract structure without database writes. Registration and external execution require their own authorization. See the [release checklist](release-readiness-v1.1.0.md) for the engineering acceptance gates.
