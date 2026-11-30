@@ -43,6 +43,9 @@ stack = [
 [dependency-groups]
 dev = ["pytest>=8,<10", "ruff>=0.14,<1", "jsonschema>=4.26,<5"]
 
+[tool.hatch.build]
+exclude = ["/src/agent_reliability_lab/dashboard/Assets/arl-logo-*.png"]
+
 [tool.hatch.build.targets.wheel]
 packages = ["src/agent_reliability_lab"]
 

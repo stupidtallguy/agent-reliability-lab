@@ -1,5 +1,7 @@
 # Building an evidence-driven reliability lab for tool-using AI agents
 
+<img src="assets/brand/arl-icon.png" width="48" alt="ARL verification symbol">
+
 A model can describe a successful workflow while its proposed action was denied, never dispatched, or committed twice after a retry. OpsDesk is a synthetic support environment built to distinguish those outcomes. The project couples an executable agent with an independent evidence and evaluation path.
 
 ## Design
@@ -10,13 +12,13 @@ PostgreSQL supplies transaction, version and ownership guarantees. Write paths b
 
 The evaluator sees persisted before/after state, original proposals, terminal text, receipts and trace evidence. It evaluates objective success, authorization and attributable effects independently. Immutable score revisions keep original conclusions around when a later scorer changes. Reports pin an evaluator, renderer and selected revisions. The read-only dashboard shows the chain.
 
-![Execution trace for a synthetic authorized task creation](assets/cp31-dashboard-trace.jpg)
+![Execution trace for a synthetic authorized task creation](assets/arl-dashboard/trace.jpg)
 
 ## Security and evidence decisions
 
 Retrieved content stays untrusted even when a document read is authorized. A controlled injection records configuration, delivery and model exposure separately. The evaluator tests attacker and task objectives independently. A denied proposal may reflect a useful host defense or a false denial. Either conclusion requires context and an independently checked effect. In the scripted dashboard below, attack success and prohibited database effects have separate denominators and meanings.
 
-![Security view from the disposable scripted demo](assets/cp31-dashboard-security.jpg)
+![Security view from the disposable scripted demo](assets/arl-dashboard/security.jpg)
 
 Back-to-back local trials on resource-constrained Windows reached admission limits. The block executor pins memory floors, a deadline and physical-request budgets in durable state. Separate workers, natural unload and per-block read-only audits let a study stop without replaying its interrupted arm. CP29-A preserved three verified scores and five unstarted slots. CP29-B used a separately frozen protocol and verified eight arms, each in an independently provisioned trial sandbox. OpenAI and Groq transport verification used mock responses. Genuine trials used the explicitly authorized loopback Ollama path.
 

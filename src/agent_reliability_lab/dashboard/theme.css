@@ -33,7 +33,7 @@
 [data-testid="stAppViewContainer"] :is(button, input, select, [role="combobox"]) { border-radius: 10px; }
 [data-testid="stAppViewContainer"] :is(button, summary, input, [role="combobox"], a):focus-visible,
 [data-testid="stSidebar"] :is(button, input, [role="combobox"], a):focus-visible {
-  outline: 2px solid var(--lab-royal);
+  outline: 2px solid var(--lab-brand-blue);
   outline-offset: 2px;
 }
 [data-testid="stAppDeployButton"] { display: none; }
@@ -49,37 +49,24 @@
 }
 .st-key-lab_workspace label:has(input[type="radio"]:checked) {
   background: var(--lab-blue-wash);
-  border-inline-start-color: var(--lab-royal) !important;
+  border-inline-start-color: var(--lab-brand-blue) !important;
 }
 .st-key-lab_workspace label:has(input[type="radio"]:focus-visible) {
-  outline: 2px solid var(--lab-royal);
+  outline: 2px solid var(--lab-brand-blue);
   outline-offset: -2px;
 }
 .st-key-lab_workspace label:has(input[type="radio"]) p { font-size: .875rem; font-weight: 600; }
 .st-key-lab_workspace label:has(input[type="radio"]:checked) p { color: var(--lab-blue-ink); }
 .st-key-lab_mobile_navigation { display: none !important; }
-.lab-brand { display: flex; align-items: center; gap: .75rem; padding: .125rem 0 .5rem; }
-.lab-mark {
-  position: relative; flex: 0 0 38px; height: 38px;
-  border-radius: 12px;
-  background: linear-gradient(145deg, var(--lab-royal), var(--lab-azure) 45%, var(--lab-lavender));
-}
-.lab-mark::before, .lab-mark::after {
-  content: ""; position: absolute; width: 13px; height: 13px;
-  border: 2px solid var(--lab-white); border-radius: 4px; transform: rotate(45deg);
-}
-.lab-mark::before { top: 8px; left: 13px; }
-.lab-mark::after { top: 17px; left: 13px; }
-.lab-brand strong { display: block; font-size: .9375rem; line-height: 1.2; }
+.lab-brand { padding: .125rem 0 .5rem; }
+.lab-brand strong { display: block; color: var(--lab-brand-navy); font-size: .9375rem; line-height: 1.2; }
 .lab-brand small { color: var(--lab-muted); font-size: .8125rem; }
 .lab-hero {
   border: 1px solid var(--lab-border);
   border-radius: 18px;
-  background: linear-gradient(118deg, var(--lab-white) 12%,
-    color-mix(in srgb, var(--lab-royal) 9%, var(--lab-white)) 45%,
-    color-mix(in srgb, var(--lab-azure) 15%, var(--lab-white)) 60%,
-    color-mix(in srgb, var(--lab-lavender) 32%, var(--lab-white)) 79%,
-    color-mix(in srgb, var(--lab-coral) 31%, var(--lab-white)));
+  background: linear-gradient(112deg, var(--lab-brand-paper) 35%,
+    color-mix(in srgb, var(--lab-brand-indigo) 12%, var(--lab-brand-paper)) 74%,
+    color-mix(in srgb, var(--lab-brand-cyan) 14%, var(--lab-brand-paper)));
   padding: clamp(1.25rem, 3vw, 2rem);
   position: relative;
   overflow: hidden;
@@ -90,8 +77,9 @@
     color-mix(in srgb, var(--lab-white) 55%, transparent) 38%, transparent 59%);
 }
 .lab-hero-content { position: relative; z-index: 1; }
-.lab-hero h1 { margin: 0 0 .5rem; padding: 0; }
+.lab-hero h1 { color: var(--lab-brand-navy); margin: 0 0 .5rem; padding: 0; }
 .lab-hero p { color: var(--lab-muted); font-size: .9375rem; max-width: 60ch; margin: 0; }
+.lab-hero .lab-slogan { color: var(--lab-blue-ink); font-weight: 650; margin-top: .75rem; }
 .lab-fields, .lab-kpi-grid, .lab-flow {
   display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 200px), 1fr)); gap: .75rem;
   margin: 0;
@@ -158,12 +146,13 @@
 .lab-status.bad { color: var(--lab-coral-ink); background: var(--lab-coral-wash); }
 .lab-status.info { color: var(--lab-blue-ink); background: var(--lab-blue-wash); }
 .lab-status.pending { color: var(--lab-purple-ink); background: var(--lab-purple-wash); }
-.lab-flow { grid-template-columns: repeat(auto-fit, minmax(min(100%, 128px), 1fr)); }
+.lab-flow { grid-template-columns: repeat(4, minmax(0, 1fr)); }
 .lab-flow > li { border-top: 3px solid var(--lab-coral); }
 .lab-flow strong { display: block; margin-bottom: .25rem; }
 [data-testid="stAppViewContainer"] [data-testid="stVerticalBlockBorderWrapper"],
 [data-testid="stExpander"] details { background: var(--lab-white); border-color: var(--lab-border); border-radius: 14px; }
 @media (max-width: 1100px) { .lab-kpi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 900px) { .lab-flow { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (max-width: 600px) {
   [data-testid="stMainBlockContainer"] { padding-inline: 1rem; padding-top: 3.5rem; }
   .lab-kpi-grid { grid-template-columns: 1fr; }

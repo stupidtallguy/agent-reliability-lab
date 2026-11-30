@@ -1,5 +1,7 @@
 # Agent Reliability Lab v1.1.0 — Evidence-Driven AI Agent Evaluation
 
+<img src="assets/brand/arl-icon.png" width="48" alt="ARL verification symbol">
+
 Agent Reliability Lab measures whether a tool-using agent completed an authorized task and shows the evidence behind the result. The credential-free scripted demo runs fourteen scored trials across seven matched cases. It requires no provider account, API key, or model download.
 
 Stateful LangGraph orchestration uses three MCP servers with eight standard typed tools. PostgreSQL provides transactional execution, isolated sandboxes, idempotency receipts, and audit records. The evaluator independently checks state, trace, and response. The read-only dashboard separates model proposals, authorization, fault injection, dispatch, and committed effects.
@@ -12,6 +14,8 @@ Stateful LangGraph orchestration uses three MCP servers with eight standard type
 - Development studies on tool discovery, guard components, controlled faults and task recovery. CP30-B found that both treatments received the configured reminder and neither completed the task. Both controls failed the same final-state check.
 - A clearer public start page, navigation through architecture and checkpoints, an evidence index with sanitized exports, a case study and portfolio materials.
 - Selected trial provenance and model identity in the existing read-only dashboard.
+- Official ARL artwork in the dashboard and repository, with packaged offline
+  symbol and favicon assets and a [new screenshot gallery](dashboard.md#branded-walkthrough).
 - An explicit source-distribution allowlist excludes private worktrees and
   ignored evidence directories from builds.
 
@@ -27,4 +31,4 @@ The genuine local Qwen3.5 4B studies account for **85 scored development trials*
 
 ## Validation and distributions
 
-Windows and hosted Linux validation passed **1,367 regression tests per supported Python version** (784 unit and 583 PostgreSQL integration). macOS was not tested. The release ships a wheel and source distribution with SHA-256 checksums. [Release checklist](release-readiness-v1.1.0.md)
+The Windows and hosted Linux release matrix runs **1,369 regression tests per supported Python version** (785 unit and 584 PostgreSQL integration). macOS was not tested. The release ships a wheel and source distribution with SHA-256 checksums. [Release checklist](release-readiness-v1.1.0.md) · [CI lock investigation](release-ci-lock-investigation-v1.1.0.md)

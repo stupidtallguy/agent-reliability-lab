@@ -222,7 +222,8 @@ async def test_real_agent_retries_and_later_evidence_appends(manager, tmp_path, 
 
 
 @pytest.mark.anyio
-async def test_demo_retries_transient_publication_lock(manager, tmp_path, monkeypatch):
+@pytest.mark.parametrize("relation", ["opsdesk_agent.events", "opsdesk_control.sandboxes"])
+async def test_demo_retries_transient_publication_lock(manager, tmp_path, monkeypatch, relation):
     from agent_reliability_lab.reliability import demo
     from agent_reliability_lab.research.views import ResearchView
 
@@ -234,11 +235,12 @@ async def test_demo_retries_transient_publication_lock(manager, tmp_path, monkey
         if observed or revision != 1:
             return publish(bound_engine, document, revision)
         with engine.begin() as writer:
-            writer.exec_driver_sql("LOCK TABLE opsdesk_agent.events IN SHARE UPDATE EXCLUSIVE MODE")
+            writer.exec_driver_sql(f"LOCK TABLE {relation} IN SHARE UPDATE EXCLUSIVE MODE")
             try:
                 return publish(bound_engine, document, revision)
             except sa.exc.OperationalError as error:
                 observed.append(error.orig.sqlstate)
+                assert ResearchView(engine).reliability_reports(document["execution_id"]) == []
                 raise
 
     monkeypatch.setattr(demo, "freeze", with_transient_lock)
@@ -484,13 +486,16 @@ async def test_publication_recomputes_metrics_and_rejects_rehashed_storage(manag
 
     from agent_reliability_lab.opsdesk.fixtures import digest
     from agent_reliability_lab.reliability.attestation import authenticate, load_signer
-    from agent_reliability_lab.reliability.demo import prepare_reliability_demo
+    from agent_reliability_lab.reliability.demo import (
+        _freeze_after_transient_lock,
+        prepare_reliability_demo,
+    )
     from agent_reliability_lab.reliability.notifications import (
         publication_attestations,
         report_evidence,
         reports,
     )
-    from agent_reliability_lab.reliability.revisions import freeze, report_rows, validated_reports
+    from agent_reliability_lab.reliability.revisions import report_rows, validated_reports
     from agent_reliability_lab.research.views import ResearchView
 
     result = await prepare_reliability_demo(manager.engine, tmp_path)
@@ -535,7 +540,9 @@ async def test_publication_recomputes_metrics_and_rejects_rehashed_storage(manag
         else:
             row["custom"] = "unsupported"
         with pytest.raises(ValueError, match="reliability metrics"):
-            freeze(manager.engine, next_report, 3)
+            # Reach metric validation after any transient source lock. The direct
+            # publication API's fail-fast behavior has its own contention test.
+            await _freeze_after_transient_lock(manager.engine, next_report, 3)
 
     forged = {**next_report, "revision": 3}
     del forged["report_id"]
@@ -571,7 +578,9 @@ async def test_publication_recomputes_metrics_and_rejects_rehashed_storage(manag
             )
         transaction.rollback()
 
-    valid = freeze(manager.engine, {**end, "previous_report_id": end["report_id"]}, 3)
+    valid = await _freeze_after_transient_lock(
+        manager.engine, {**end, "previous_report_id": end["report_id"]}, 3
+    )
     assert valid["metrics"] == end["metrics"]
 
 

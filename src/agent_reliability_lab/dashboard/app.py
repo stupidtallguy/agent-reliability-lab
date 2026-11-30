@@ -9,6 +9,7 @@ from agent_reliability_lab import __version__
 from agent_reliability_lab.dashboard import pages
 from agent_reliability_lab.dashboard.design import bounded as bounded
 from agent_reliability_lab.dashboard.design import (
+    brand_image,
     exact_refs,
     fields,
     header,
@@ -136,8 +137,8 @@ def report_selection(view, experiment, controls):
 
 def render(view=None):
     st.set_page_config(
-        page_title="Agent Reliability Lab",
-        page_icon=":material/monitoring:",
+        page_title="ARL | Agent Reliability Lab",
+        page_icon=brand_image("favicon.png"),
         layout="wide",
         initial_sidebar_state="auto",
         menu_items={
@@ -146,16 +147,16 @@ def render(view=None):
             "About": "Agent Reliability Lab · local read-only analytics",
         },
     )
+    st.logo(brand_image("arl-symbol.png"), size="large")
     styles()
     st.sidebar.html(
-        '<div class="lab-brand"><span class="lab-mark" aria-hidden="true"></span>'
-        "<div><strong>Agent Reliability Lab</strong>"
-        f"<small>v{__version__} · Read-only</small></div></div>"
+        '<div class="lab-brand"><strong>Agent Reliability Lab</strong>'
+        f"<small>v{__version__} · Read-only</small></div>"
     )
     page = workspace()
     scope = os.environ.get("OPSDESK_DASHBOARD_SCOPE", "research")
     header(
-        "AI Agent Reliability" if page == "Overview" else page,
+        "Agent Reliability Lab" if page == "Overview" else page,
         DESCRIPTIONS[page],
         hero=page == "Overview",
     )

@@ -9,6 +9,11 @@ PR #25 merged as `e34fe27a804635fcc712c2bd416e5df6ef412de4`, with tree
 The merged commit passed 784 unit and 583 PostgreSQL regression tests on
 each supported Python version. [Post-merge CI](https://github.com/stupidtallguy/agent-reliability-lab/actions/runs/46357312462)
 
+The final hardening changes add coverage for registry contention and installed
+ARL image resources, bringing the release matrix to 785 unit and 584
+PostgreSQL tests per interpreter. [Investigation](release-ci-lock-investigation-v1.1.0.md)
+· [ARL asset catalog](assets/brand/README.md)
+
 ## Acceptance gates
 
 | Gate | Verification |

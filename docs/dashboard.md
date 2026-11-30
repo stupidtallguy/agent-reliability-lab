@@ -56,7 +56,8 @@ requires no external fonts, images or JavaScript.
 
 | Tokens | Values |
 |---|---|
-| Azure and Royal | `#007BFF`, `#1A5FED` |
+| ARL brand palette | `#0B1120`, `#2563EB`, `#6366F1`, `#06B6D4`, `#F8FAFC` |
+| Royal metric accent | `#1A5FED` |
 | Coral and Lavender | `#FF8B6A`, `#B58BE8` |
 | White, canvas and border | `#FFFFFF`, `#F0F0F0`, `#D0D0D0` |
 | Primary and secondary text | `#111111`, `#475569` |
@@ -77,3 +78,27 @@ Overview and Reports display evidence-quality measurements for a pinned cohort.
 Execution Traces includes a Retry Inspector for logical writes. The
 [reliability demo](reliability-demo.md) opens the same read-only dashboard on
 frozen revisions of a synthetic external effect.
+
+## Branded walkthrough
+
+The official ARL symbol appears in the expanded sidebar and in the native
+header when the sidebar is collapsed. The browser uses the packaged favicon.
+The overview carries the ARL slogan, and every workspace uses the same
+read-only shell. The launcher uses the light workspace palette. Dark and
+light logo variants are available for documentation and presentation.
+[Asset catalog](assets/brand/README.md)
+
+Every screenshot uses the same disposable scripted evaluation. The security
+and recovery images show the relevant evidence section within its workspace.
+
+| Workspace | Capture |
+| --- | --- |
+| Overview | [Cohort and metrics](assets/arl-dashboard/overview.jpg) |
+| Baseline vs Guarded | [Pinned paired outcomes](assets/arl-dashboard/comparison.jpg) |
+| Experiments | [Frozen experiment inventory](assets/arl-dashboard/experiments.jpg) |
+| Execution Traces | [Verified task trial](assets/arl-dashboard/trace.jpg) |
+| Fault recovery | [Failed attempt and successful retry](assets/arl-dashboard/recovery.jpg) |
+| Security & Attacks | [Attacker objective and evidence chain](assets/arl-dashboard/security.jpg) |
+| Reports & Evaluators | [Pinned revision and exports](assets/arl-dashboard/reports.jpg) |
+| Research & Data | [Study and pairing status](assets/arl-dashboard/research.jpg) |
+| Mobile | [390 px workspace selector](assets/arl-dashboard/mobile.jpg) |
