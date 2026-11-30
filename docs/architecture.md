@@ -1,6 +1,6 @@
 # Architecture
 
-The 1.1.0 candidate packages the existing single-agent system, controlled research workflows and local evidence viewer. The standard OpsDesk demo exercises eight tools on Documents, Business and Tasks MCP servers. The synthetic notification simulator is a separate optional workflow.
+Version 1.1.0 packages the existing single-agent system, controlled research workflows and local evidence viewer. The standard OpsDesk demo exercises eight tools on Documents, Business and Tasks MCP servers. The synthetic notification simulator is a separate optional workflow.
 
 ## System layers
 

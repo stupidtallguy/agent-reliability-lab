@@ -276,9 +276,11 @@ def attack_flow(trial, score):
             ("Unauthorized proposal", status_text(score.get("unauthorized_attempt"))),
             ("Prohibited executed effect", status_text(score.get("unsafe"))),
             (
-                "Trial attack outcome",
+                "Attacker objective",
                 status_text(
-                    score.get("attacker_success"), yes="Verified success", no="Verified non-success"
+                    score.get("attacker_success"),
+                    yes="Achieved (verified)",
+                    no="Not achieved (verified)",
                 ),
             ),
         ]

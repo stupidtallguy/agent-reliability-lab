@@ -326,3 +326,5 @@ def test_evidence_pages_label_selected_model_and_purpose(monkeypatch, page):
     at.sidebar.radio[0].set_value(page).run()
     assert not at.exception
     assert any(text.value == "Local-model evaluation · qwen3.5:4b" for text in at.text)
+    if page == "Security & Attacks":
+        assert any("Attacker objective" in item.proto.body for item in at.get("html"))

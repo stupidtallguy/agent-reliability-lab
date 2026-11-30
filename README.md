@@ -56,7 +56,7 @@ The standard catalog has eight typed tools across three MCP servers. The separat
 
 ## Scope and status
 
-Application **1.1.0 release candidate** supports Python **3.11 and 3.12**. The experimental evaluator selector defaults to **1.1.0**. Evaluator **1.7.0** remains an explicit candidate with renderer **2.2.0**. The pre-finalization baseline was 1,364 regression tests per Python version.
+Application **1.1.0** supports Python **3.11 and 3.12**. The default evaluator is **1.1.0**. Experimental evaluator **1.7.0** remains opt-in, with renderer **2.2.0**. Windows and hosted Linux validation passed **1,367 regression tests per supported Python version**, including 784 unit and 583 PostgreSQL integration tests. [Release notes](docs/release-notes-v1.1.0.md)
 
 The committed reports account for **85 scored genuine development trials** on one local Qwen model, across different protocols and repeated templates. That is an evidence inventory. The exploratory studies leave broad guard effects and recovery improvements unresolved. The project has no independently reviewed held-out benchmark or production deployment claim.
 

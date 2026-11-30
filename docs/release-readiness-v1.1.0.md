@@ -4,6 +4,11 @@ The candidate baseline is `c61c6ef8c936708f84b6d5741783c100bbbb480e`. Its
 tree matches the reviewed CP30-B tree `5114f594df44292c8700b8825dfe06f5ec203cf8`.
 That exact main revision passed [OpsDesk validation](https://github.com/stupidtallguy/agent-reliability-lab/actions/runs/46308314926).
 
+PR #25 merged as `e34fe27a804635fcc712c2bd416e5df6ef412de4`, with tree
+`77df13c936a3910903d5fd02f002c91b1d049b40` identical to the reviewed CP31 head.
+The merged commit passed 784 unit and 583 PostgreSQL regression tests on
+each supported Python version. [Post-merge CI](https://github.com/stupidtallguy/agent-reliability-lab/actions/runs/46357312462)
+
 ## Acceptance gates
 
 | Gate | Verification |
