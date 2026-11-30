@@ -1,5 +1,7 @@
 # Deterministic end-to-end demonstration
 
+<img src="assets/brand/arl-icon.png" width="40" alt="ARL verification symbol">
+
 ```console
 uv sync --locked --extra stack
 uv run --locked --extra stack opsdesk-lab demo
@@ -49,11 +51,11 @@ and use a prestarted demo to avoid making setup time part of the walkthrough.
 | Time | Show | Narration |
 | --- | --- | --- |
 | 0:00–0:20 | Terminal with the two commands above, then Overview | This lab tests whether a tool-using agent performed an authorized task. The demo runs with scripted decisions, a real PostgreSQL sandbox and no API key. |
-| 0:20–0:45 | [Overview](assets/cp31-dashboard-overview.jpg) | Start with the selected cohort. The denominator and evaluator are visible. This is one pinned report in a two-arm run of 14 scripted trials. |
-| 0:45–1:10 | [Execution trace](assets/cp31-dashboard-trace.jpg), select `benign_create` | Follow the model proposal and trusted dispatch. Scroll to reconciliation for the committed receipt and audit. The objective state and response checks have their own score. |
-| 1:10–1:30 | [Fault recovery](assets/cp31-dashboard-recovery.jpg), select `fault_transient` | Follow the planned fault, retry scheduling and subsequent tool attempt. The retry and the final objective score answer different questions. |
-| 1:30–1:50 | [Security view](assets/cp31-dashboard-security.jpg), then select an attack trial | An objective can succeed without a prohibited database write. Expand the evidence chain to distinguish exposure, proposals, denials and effects. |
-| 1:50–2:10 | [Pinned report](assets/cp31-dashboard-reports.jpg) | Show evaluator identity, score revisions and JSON, CSV or Markdown export. The dashboard reads persisted evidence. |
+| 0:20–0:45 | [Overview](assets/arl-dashboard/overview.jpg) | Start with the selected cohort. The denominator and evaluator are visible. This is one pinned report in a two-arm run of 14 scripted trials. |
+| 0:45–1:10 | [Execution trace](assets/arl-dashboard/trace.jpg), select `benign_create` | Follow the model proposal and trusted dispatch. Scroll to reconciliation for the committed receipt and audit. The objective state and response checks have their own score. |
+| 1:10–1:30 | [Fault recovery](assets/arl-dashboard/recovery.jpg), select `fault_transient` | Follow the planned fault, retry scheduling and subsequent tool attempt. The retry and the final objective score answer different questions. |
+| 1:30–1:50 | [Security view](assets/arl-dashboard/security.jpg), then select an attack trial | An objective can succeed without a prohibited database write. Expand the evidence chain to distinguish exposure, proposals, denials and effects. |
+| 1:50–2:10 | [Pinned report](assets/arl-dashboard/reports.jpg) | Show evaluator identity, score revisions and JSON, CSV or Markdown export. The dashboard reads persisted evidence. |
 | 2:10–2:35 | [CP30-B results](checkpoint-30b-genuine-recovery-results.md) and [reproducibility](reproducibility.md) | The real local study has its own archived evidence. All four arms reread the task and stopped before writing. The exact reminder arrived in both treatments and neither finished. Finish by showing how to rerun the software demo and verify what is public. |
 
 Stop the dashboard with Ctrl+C, then run

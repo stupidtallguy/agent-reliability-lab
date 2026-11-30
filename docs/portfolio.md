@@ -1,5 +1,7 @@
 # Portfolio presentation
 
+<img src="assets/brand/arl-banner.webp" width="520" alt="ARL — Agent Reliability Lab. Intelligence. Trust. Verification.">
+
 ## One sentence
 
 An AI engineering lab that evaluates what tool-using agents proposed, what the host allowed, what PostgreSQL committed, and whether the task actually succeeded.

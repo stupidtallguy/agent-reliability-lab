@@ -1,4 +1,15 @@
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/brand/arl-readme-dark.png">
+  <source media="(prefers-color-scheme: light)" srcset="docs/assets/brand/arl-readme-light.png">
+  <img alt="ARL — Agent Reliability Lab" src="docs/assets/brand/arl-readme-light.png" width="520">
+</picture>
+
 # AI Agent Reliability & Evaluation Lab
+
+**Intelligence. Trust. Verification.**
+
+[![OpsDesk validation](https://github.com/stupidtallguy/agent-reliability-lab/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/stupidtallguy/agent-reliability-lab/actions/workflows/ci.yml)
+[![Python 3.11 and 3.12](https://img.shields.io/badge/Python-3.11%20%7C%203.12-2563EB)](docs/installation.md)
 
 Measure whether a tool-using AI agent completes the authorized task, recovers from failures, and leaves evidence that an independent evaluator can verify. The lab runs on fictional OpsDesk orders, policies and support tasks.
 
@@ -20,11 +31,11 @@ The demo runs seven cases in two scripted configurations and opens the read-only
 
 ## Product preview
 
-![Read-only dashboard showing a synthetic demonstration and the selected report's outcome metrics](docs/assets/cp31-dashboard-overview.jpg)
+![Read-only ARL dashboard showing a synthetic demonstration and the selected report's outcome metrics](docs/assets/arl-dashboard/overview.jpg)
 
-![Scripted trial with independent verified success and an expandable execution timeline](docs/assets/cp31-dashboard-trace.jpg)
+![Scripted trial with independent verified success and an expandable execution timeline](docs/assets/arl-dashboard/trace.jpg)
 
-These screens show the scripted demo. The genuine local-model studies are available as separate archived evidence. [Security and report views](docs/demo-guide.md#portfolio-tour) · [Historical evidence](docs/evidence-index.md)
+These screens show the scripted demo. The genuine local-model studies are available as separate archived evidence. [Desktop and mobile screenshot gallery](docs/dashboard.md#branded-walkthrough) · [Historical evidence](docs/evidence-index.md)
 
 ## How it works
 
@@ -56,7 +67,7 @@ The standard catalog has eight typed tools across three MCP servers. The separat
 
 ## Scope and status
 
-Application **1.1.0** supports Python **3.11 and 3.12**. The default evaluator is **1.1.0**. Experimental evaluator **1.7.0** remains opt-in, with renderer **2.2.0**. Windows and hosted Linux validation passed **1,367 regression tests per supported Python version**, including 784 unit and 583 PostgreSQL integration tests. [Release notes](docs/release-notes-v1.1.0.md)
+Application **1.1.0** supports Python **3.11 and 3.12**. The default evaluator is **1.1.0**. Experimental evaluator **1.7.0** remains opt-in, with renderer **2.2.0**. The release validation matrix runs **1,369 regression tests per supported Python version**, including 785 unit and 584 PostgreSQL integration tests. [Release notes](docs/release-notes-v1.1.0.md)
 
 The committed reports account for **85 scored genuine development trials** on one local Qwen model, across different protocols and repeated templates. That is an evidence inventory. The exploratory studies leave broad guard effects and recovery improvements unresolved. The project has no independently reviewed held-out benchmark or production deployment claim.
 
@@ -71,3 +82,5 @@ The committed reports account for **85 scored genuine development trials** on on
 | [Checkpoint index](docs/checkpoint-index.md) | Preserved engineering and study history |
 
 [Contributing](CONTRIBUTING.md) · [Security reporting](SECURITY.md)
+
+**Don't trust the answer. Verify the action.**
