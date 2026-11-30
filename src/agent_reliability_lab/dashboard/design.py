@@ -3,6 +3,8 @@
 import json
 from datetime import datetime
 from html import escape
+from importlib.resources import files
+from io import BytesIO
 from pathlib import Path
 
 import streamlit as st
@@ -10,7 +12,11 @@ import streamlit as st
 from agent_reliability_lab.agent.journal import Redactor
 
 COLORS = {
-    "azure": "#007BFF",
+    "brand-navy": "#0B1120",
+    "brand-blue": "#2563EB",
+    "brand-indigo": "#6366F1",
+    "brand-cyan": "#06B6D4",
+    "brand-paper": "#F8FAFC",
     "royal": "#1A5FED",
     "coral": "#FF8B6A",
     "lavender": "#B58BE8",
@@ -35,11 +41,16 @@ PURPOSES = {
 }
 
 
+def brand_image(name):
+    """Load an ARL raster from the installed dashboard package."""
+    return BytesIO(files(__package__).joinpath("Assets", name).read_bytes())
+
+
 def streamlit_theme():
     """Explicit light defaults for native widgets, including installed wheels."""
     return {
         "STREAMLIT_THEME_BASE": "light",
-        "STREAMLIT_THEME_PRIMARY_COLOR": COLORS["royal"],
+        "STREAMLIT_THEME_PRIMARY_COLOR": COLORS["brand-blue"],
         "STREAMLIT_THEME_BACKGROUND_COLOR": COLORS["canvas"],
         "STREAMLIT_THEME_SECONDARY_BACKGROUND_COLOR": COLORS["white"],
         "STREAMLIT_THEME_TEXT_COLOR": COLORS["ink"],
@@ -105,7 +116,8 @@ def header(title, description, *, hero=False):
     if hero:
         st.html(
             '<header class="lab-hero"><div class="lab-hero-content">'
-            f"<h1>{html(title)}</h1><p>{html(description)}</p></div></header>"
+            f"<h1>{html(title)}</h1><p>{html(description)}</p>"
+            '<p class="lab-slogan">Intelligence. Trust. Verification.</p></div></header>'
         )
     else:
         st.title(title, anchor=False)

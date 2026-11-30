@@ -1,12 +1,22 @@
 import pytest
+from PIL import Image
 from sqlalchemy.exc import OperationalError
 from streamlit.testing.v1 import AppTest
 
 from agent_reliability_lab.dashboard.app import PAGES
-from agent_reliability_lab.dashboard.design import COLORS, metric_text, short_ref
+from agent_reliability_lab.dashboard.design import COLORS, brand_image, metric_text, short_ref
 from agent_reliability_lab.dashboard.evidence import timeline, timeline_rows
 from agent_reliability_lab.dashboard.pages import matched_report
 from tests.dashboard.support import MemoryView, app
+
+
+def test_official_brand_images_load_without_checkout_working_directory(monkeypatch, tmp_path):
+    monkeypatch.chdir(tmp_path)
+    for name, size in (("arl-symbol.png", 512), ("favicon.png", 48)):
+        with Image.open(brand_image(name)) as image:
+            assert image.format == "PNG"
+            assert image.size == (size, size)
+            assert image.getchannel("A").getextrema() == (0, 255)
 
 
 @pytest.mark.parametrize("page", PAGES)
