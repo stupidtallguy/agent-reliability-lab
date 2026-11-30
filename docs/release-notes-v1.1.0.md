@@ -1,6 +1,8 @@
-# Agent Reliability Lab 1.1.0 release candidate
+# Agent Reliability Lab v1.1.0 — Evidence-Driven AI Agent Evaluation
 
-This candidate presents the completed local engineering portfolio, including the scripted product, its trust boundaries, and the genuine development results through CP30-B.
+Agent Reliability Lab measures whether a tool-using agent completed an authorized task and shows the evidence behind the result. The credential-free scripted demo runs fourteen scored trials across seven matched cases. It requires no provider account, API key, or model download.
+
+Stateful LangGraph orchestration uses three MCP servers with eight standard typed tools. PostgreSQL provides transactional execution, isolated sandboxes, idempotency receipts, and audit records. The evaluator independently checks state, trace, and response. The read-only dashboard separates model proposals, authorization, fault injection, dispatch, and committed effects.
 
 ## Changes since 1.0.0
 
@@ -19,6 +21,10 @@ This candidate presents the completed local engineering portfolio, including the
 
 Install with CPython 3.11 or 3.12, uv 0.13.7 and Docker Compose. Existing checkouts should resynchronize using `uv sync --locked --extra stack`. Start with a fresh scripted demo and keep persistent research stores separate. [Installation](installation.md) · [Demo](demo-guide.md)
 
-## Release and research status
+## Local-model findings and public evidence
 
-The deliverables are a wheel and source distribution, validated against the [release checklist](release-readiness-v1.1.0.md). The archive covers development work with one genuine model, overlapping templates, no held-out inference and no independent human benchmark review. Experimental infrastructure and descriptive studies support inspection and follow-up work. Production use and general guard or recovery effects remain unestablished. [Findings](research-findings.md)
+The genuine local Qwen3.5 4B studies account for **85 scored development trials** across distinct protocols. In CP30-B all four arms recovered the information and none completed the required write, including both arms that received the recovery reminder. The public evidence package contains **12 sanitized trial records** from CP29-B and CP30-B with checksums. The exploratory studies use one model and overlapping development templates. Held-out generalization and production readiness remain unestablished. [Findings](research-findings.md) · [Public evidence](evidence/README.md)
+
+## Validation and distributions
+
+Windows and hosted Linux validation passed **1,367 regression tests per supported Python version** (784 unit and 583 PostgreSQL integration). macOS was not tested. The release ships a wheel and source distribution with SHA-256 checksums. [Release checklist](release-readiness-v1.1.0.md)

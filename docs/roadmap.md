@@ -1,6 +1,6 @@
 # Checkpoint roadmap
 
-Current milestone: the **1.1.0 application release candidate**. The completed
+The **1.1.0 software release** closes the planned engineering work. The completed
 engineering scope includes the scripted demo, read-only dashboard, benchmark
 contracts, local-model execution and evidence verification. See the
 [release checklist](release-readiness-v1.1.0.md) for owner-controlled publication.

@@ -1,6 +1,6 @@
 # Research readiness
 
-The 1.1.0 release candidate contains working development research infrastructure. The [85 scored genuine trials](research-findings.md) come from small local Qwen cohorts with overlapping templates. Independent human benchmark review and held-out execution have not occurred.
+Version 1.1.0 contains working development research infrastructure. The [85 scored genuine trials](research-findings.md) come from small local Qwen cohorts with overlapping templates. Independent human benchmark review and held-out execution have not occurred.
 
 ## Implemented and verified
 

@@ -1,6 +1,6 @@
 # Changelog
 
-## 1.1.0 — Portfolio release candidate
+## 1.1.0 — Evidence-driven AI agent evaluation
 
 - Document the completed platform and 85 scored genuine development trials, including
   the negative recovery reminder experiment. Add a sanitized historical evidence
