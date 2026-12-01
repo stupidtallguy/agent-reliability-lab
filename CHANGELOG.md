@@ -2,6 +2,9 @@
 
 ## 1.1.0 — Evidence-driven AI agent evaluation
 
+- License the software under MIT and include both the license and the separate
+  ARL brand-use policy in the wheel and source distribution.
+
 - Document the completed platform and 85 scored genuine development trials, including
   the negative recovery reminder experiment. Add a sanitized historical evidence
   package, a technical case study, and screenshots of the scripted dashboard.

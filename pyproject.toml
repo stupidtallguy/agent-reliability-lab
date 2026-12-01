@@ -8,6 +8,8 @@ version = "1.1.0"
 description = "A reproducible lab for evaluating AI agent reliability, MCP tool use, failure recovery, and prompt-injection resilience."
 readme = "README.md"
 requires-python = ">=3.11,<3.13"
+license = "MIT AND LicenseRef-ARL-Brand"
+license-files = ["LICENSE", "BRAND.md"]
 dependencies = [
   "cryptography>=50.0.2,<51",
   "pydantic>=2.14.3,<3",
@@ -61,8 +63,10 @@ include = [
   "/.gitattributes",
   "/.gitignore",
   "/.python-version",
+  "/BRAND.md",
   "/CHANGELOG.md",
   "/CONTRIBUTING.md",
+  "/LICENSE",
   "/README.md",
   "/SECURITY.md",
   "/compose*.yaml",

@@ -92,14 +92,36 @@ jobs:
           touch .local/packaging-probe/nested/.env.example
           uv build
           uv run --locked python - <<'PY'
+          from email.parser import BytesParser
           from pathlib import Path, PurePosixPath
           import tarfile
+          import zipfile
+
+          def verify_license_metadata(data):
+              metadata = BytesParser().parsebytes(data)
+              assert metadata["License-Expression"] == "MIT AND LicenseRef-ARL-Brand"
+              assert set(metadata.get_all("License-File", [])) == {"LICENSE", "BRAND.md"}
 
           archive, = Path("dist").glob("*.tar.gz")
           with tarfile.open(archive, "r:gz") as sdist:
-              entries = [PurePosixPath(member.name).parts[1:] for member in sdist.getmembers()]
-          assert not any(".local" in entry for entry in entries)
-          assert (".env.example",) in entries
+              entries = {
+                  PurePosixPath(member.name).parts[1:]: member for member in sdist.getmembers()
+              }
+              assert not any(".local" in entry for entry in entries)
+              assert (".env.example",) in entries
+              verify_license_metadata(sdist.extractfile(entries[("PKG-INFO",)]).read())
+              for name in ("LICENSE", "BRAND.md"):
+                  assert sdist.extractfile(entries[(name,)]).read() == Path(name).read_bytes()
+
+          archive, = Path("dist").glob("*.whl")
+          with zipfile.ZipFile(archive) as wheel:
+              metadata_path, = (
+                  name for name in wheel.namelist() if name.endswith(".dist-info/METADATA")
+              )
+              verify_license_metadata(wheel.read(metadata_path))
+              for name in ("LICENSE", "BRAND.md"):
+                  notice = PurePosixPath(metadata_path).parent / "licenses" / name
+                  assert wheel.read(notice.as_posix()) == Path(name).read_bytes()
           PY
       - name: Install built wheel with locked dependencies in an isolated environment
         run: |
@@ -111,6 +133,7 @@ jobs:
           "$WHEEL_PYTHON" -I -c "import importlib.metadata as m; import agent_reliability_lab as p; import agent_reliability_lab.agent, agent_reliability_lab.mcp, agent_reliability_lab.evaluation, agent_reliability_lab.research; import agent_reliability_lab.dashboard.app, streamlit; from agent_reliability_lab.platform.demo import assets; assert (assets() / 'compose.demo.yaml').is_file(); assert p.__version__ == m.version('agent-reliability-lab'); assert 'site-packages' in p.__file__; print(p.__version__, p.__file__)"
           "$(dirname "$WHEEL_PYTHON")/opsdesk-lab" demo --no-ui --source-commit "$GITHUB_SHA" --output product-wheel-demo
           "$WHEEL_PYTHON" -I -c "from agent_reliability_lab.dashboard.design import brand_image; from PIL import Image; assert all(Image.open(brand_image(n)).size == (s, s) for n, s in [('arl-symbol.png', 512), ('favicon.png', 48)])"
+          "$WHEEL_PYTHON" -I -c "from importlib.metadata import metadata; assert metadata('agent-reliability-lab')['License-Expression'] == 'MIT AND LicenseRef-ARL-Brand'"
           "$(dirname "$WHEEL_PYTHON")/opsdesk-lab" stop-demo
           popd
       - name: Install source distribution outside the checkout
@@ -122,4 +145,5 @@ jobs:
           "$SDIST_PYTHON" -I -c "import importlib.metadata as m; import agent_reliability_lab as p; from agent_reliability_lab.platform.demo import assets; assert (assets() / 'benchmarks/research/dataset-release.json').is_file(); assert p.__version__ == m.version('agent-reliability-lab'); assert 'site-packages' in p.__file__; print(p.__version__, p.__file__)"
           "$(dirname "$SDIST_PYTHON")/opsdesk-eval" --help
           "$SDIST_PYTHON" -I -c "from agent_reliability_lab.dashboard.design import brand_image; from PIL import Image; assert all(Image.open(brand_image(n)).size == (s, s) for n, s in [('arl-symbol.png', 512), ('favicon.png', 48)])"
+          "$SDIST_PYTHON" -I -c "from importlib.metadata import metadata; assert metadata('agent-reliability-lab')['License-Expression'] == 'MIT AND LicenseRef-ARL-Brand'"
           popd
