@@ -36,3 +36,6 @@ The README selects the matching lockup through a GitHub `picture` element.
 The dashboard loads only the symbol and favicon via package resources,
 including on an offline wheel or source install. The social preview is
 available for owner upload in repository settings.
+
+See the [ARL brand-use policy](../../../BRAND.md) for attribution and
+redistribution terms, including for the packaged symbol and favicon.

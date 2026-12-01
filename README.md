@@ -10,6 +10,7 @@
 
 [![OpsDesk validation](https://github.com/stupidtallguy/agent-reliability-lab/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/stupidtallguy/agent-reliability-lab/actions/workflows/ci.yml)
 [![Python 3.11 and 3.12](https://img.shields.io/badge/Python-3.11%20%7C%203.12-2563EB)](docs/installation.md)
+[![Software license: MIT](https://img.shields.io/badge/Software%20license-MIT-2563EB)](LICENSE)
 
 Measure whether a tool-using AI agent completes the authorized task, recovers from failures, and leaves evidence that an independent evaluator can verify. The lab runs on fictional OpsDesk orders, policies and support tasks.
 
@@ -82,5 +83,9 @@ The committed reports account for **85 scored genuine development trials** on on
 | [Checkpoint index](docs/checkpoint-index.md) | Preserved engineering and study history |
 
 [Contributing](CONTRIBUTING.md) · [Security reporting](SECURITY.md)
+
+## License
+
+The software is available under the [MIT License](LICENSE), copyright 2026 Salar Rahnama. The [ARL brand-use policy](BRAND.md) covers the official identity and artwork, including the packaged symbol and favicon. Third-party dependencies, models and assets retain their own terms.
 
 **Don't trust the answer. Verify the action.**

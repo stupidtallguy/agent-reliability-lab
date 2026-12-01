@@ -84,6 +84,11 @@ pointing to `.local/wheel/Scripts/python.exe` (Windows) or `.local/wheel/bin/pyt
 (POSIX). Import from outside the checkout using Python `-I`; verify the package is
 inside site-packages and its version matches installed metadata. Wheel resources
 include synthetic benchmark specifications, the dependency lock and standalone demo/test Compose files.
+The [MIT software license](../LICENSE) and [ARL brand-use policy](../BRAND.md)
+ship with both distributions. The SPDX expression `MIT AND LicenseRef-ARL-Brand`
+records the software and official artwork terms together.
+Dependencies are installed as separate packages under their own licenses.
+The distributions contain neither a model checkpoint nor a provider client credential.
 Repeat the same installation in a fresh environment with the exact `.tar.gz` instead
 of the wheel to check the source distribution. Run the demo from an installed
 package with its `opsdesk-lab` executable and the `stack` requirements installed.
